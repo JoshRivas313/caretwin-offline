@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.database import init_db
-from app.api.routes import ingestion, mapping, quality, cases
+from app.api.routes import ingestion, mapping, quality, cases, roi, anomalies
 
 app = FastAPI(
     title="CareTwin Offline — Smart Health Data Mapping API",
@@ -22,6 +22,8 @@ app.include_router(ingestion.router)
 app.include_router(mapping.router)
 app.include_router(quality.router)
 app.include_router(cases.router)
+app.include_router(roi.router)
+app.include_router(anomalies.router)
 
 
 @app.on_event("startup")
