@@ -7,6 +7,7 @@ import {
   Cpu,
   ShieldAlert,
   Users,
+  TrendingUp,
   Settings,
 } from "lucide-react";
 
@@ -16,6 +17,7 @@ const nav = [
   { href: "/mapping", label: "AI Mapping", icon: Cpu },
   { href: "/quality", label: "Quality & Anomalies", icon: ShieldAlert },
   { href: "/cases", label: "Unified Cases", icon: Users },
+  { href: "/roi", label: "Business Impact", icon: TrendingUp },
   { href: "/settings", label: "Settings", icon: Settings },
 ];
 
