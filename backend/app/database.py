@@ -105,5 +105,7 @@ def get_db():
         db.close()
 
 
+from .staging_models import *
+
 def init_db():
     Base.metadata.create_all(bind=engine)
