@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Auditoría Inteligente - Smart Health Data Mapping</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-secondary": "#003640",
+                        "secondary-container": "#03b5d3",
+                        "on-tertiary-container": "#f6edff",
+                        "surface": "#0b1326",
+                        "outline": "#8d90a0",
+                        "tertiary-container": "#7d4ce7",
+                        "on-surface": "#dae2fd",
+                        "background": "#0b1326",
+                        "secondary-fixed-dim": "#4cd7f6",
+                        "on-primary": "#002a78",
+                        "inverse-surface": "#dae2fd",
+                        "secondary": "#4cd7f6",
+                        "on-error-container": "#ffdad6",
+                        "primary-fixed": "#dbe1ff",
+                        "primary-container": "#2563eb",
+                        "on-primary-fixed-variant": "#003ea8",
+                        "on-background": "#dae2fd",
+                        "on-tertiary-fixed-variant": "#5516be",
+                        "on-secondary-container": "#00424e",
+                        "surface-container-lowest": "#060e20",
+                        "surface-container-low": "#131b2e",
+                        "surface-container-highest": "#2d3449",
+                        "on-surface-variant": "#c3c6d7",
+                        "on-secondary-fixed-variant": "#004e5c",
+                        "surface-dim": "#0b1326",
+                        "primary": "#b4c5ff",
+                        "on-error": "#690005",
+                        "surface-tint": "#b4c5ff",
+                        "inverse-on-surface": "#283044",
+                        "surface-bright": "#31394d",
+                        "primary-fixed-dim": "#b4c5ff",
+                        "surface-variant": "#2d3449",
+                        "outline-variant": "#434655",
+                        "on-tertiary-fixed": "#23005c",
+                        "on-primary-container": "#eeefff",
+                        "tertiary-fixed-dim": "#d0bcff",
+                        "on-primary-fixed": "#00174b",
+                        "error-container": "#93000a",
+                        "inverse-primary": "#0053db",
+                        "secondary-fixed": "#acedff",
+                        "surface-container": "#171f33",
+                        "tertiary-fixed": "#e9ddff",
+                        "on-tertiary": "#3c0091",
+                        "surface-container-high": "#222a3d",
+                        "error": "#ffb4ab",
+                        "on-secondary-fixed": "#001f26",
+                        "tertiary": "#d0bcff"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-ai {
+            background: rgba(45, 52, 73, 0.6);
+            backdrop-filter: blur(20px);
+            border-top: 2px solid #2563EB;
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #0b1326; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #434655; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary/30">
+<!-- SideNavBar (ID: SideNavBar) -->
+<aside class="fixed left-0 top-0 h-full flex flex-col py-6 space-y-2 bg-[#131b2e] w-64 z-50">
+<div class="px-6 mb-8">
+<h1 class="font-headline font-extrabold text-[#F1F5F9] text-xl">Clinical Intel</h1>
+<p class="text-[10px] text-outline tracking-widest uppercase mt-1">Neural Path v2.1</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="text-[#434655] flex items-center px-6 py-3 hover:text-[#F1F5F9] transition-all duration-200 font-['Inter'] text-sm font-medium" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="dashboard">dashboard</span>
+                Overview
+            </a>
+<a class="text-[#434655] flex items-center px-6 py-3 hover:text-[#F1F5F9] transition-all duration-200 font-['Inter'] text-sm font-medium" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="database">database</span>
+                Fuentes
+            </a>
+<a class="bg-[#2563EB]/10 text-[#2563EB] border-r-4 border-[#2563EB] flex items-center px-6 py-3 ml-0 font-['Inter'] text-sm font-medium" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="warning" style="font-variation-settings: 'FILL' 1;">warning</span>
+                Anomalías
+            </a>
+<a class="text-[#434655] flex items-center px-6 py-3 hover:text-[#F1F5F9] transition-all duration-200 font-['Inter'] text-sm font-medium" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="map">map</span>
+                Mapeo
+            </a>
+<a class="text-[#434655] flex items-center px-6 py-3 hover:text-[#F1F5F9] transition-all duration-200 font-['Inter'] text-sm font-medium" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="settings">settings</span>
+                Ajustes
+            </a>
+</nav>
+<div class="pt-6 border-t border-outline-variant/10">
+<a class="text-[#434655] flex items-center px-6 py-3 hover:text-[#F1F5F9] transition-all duration-200 font-['Inter'] text-sm font-medium" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="help_outline">help_outline</span>
+                Soporte
+            </a>
+<a class="text-[#434655] flex items-center px-6 py-3 hover:text-[#F1F5F9] transition-all duration-200 font-['Inter'] text-sm font-medium" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="logout">logout</span>
+                Cerrar Sesión
+            </a>
+</div>
+</aside>
+<!-- TopNavBar (ID: TopNavBar) -->
+<header class="fixed top-0 right-0 left-64 h-16 bg-[#0b1326] flex justify-between items-center px-8 z-40">
+<div class="flex items-center space-x-4">
+<span class="font-headline font-bold text-lg text-[#F1F5F9]">Smart Health Data Mapping</span>
+</div>
+<div class="flex items-center space-x-6">
+<div class="relative group">
+<span class="material-symbols-outlined text-[#434655] cursor-pointer hover:text-[#F1F5F9] transition-colors" data-icon="notifications">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-error rounded-full"></span>
+</div>
+<span class="material-symbols-outlined text-[#434655] cursor-pointer hover:text-[#F1F5F9] transition-colors" data-icon="settings_heart">settings_heart</span>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest border border-outline-variant/20 overflow-hidden">
+<img alt="User clinical profile" class="w-full h-full object-cover" data-alt="Close up medical professional portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMEvt-7ZI19BzygcIzGBqRA0XxBYZalFz-NIUeXIp0ZaBH4w-2bRIlztqWZYGsuOMyL8UxW1Cq0Gig0grFLWvUQzumWj3tTol6M3UJBy0vS0nYfrFIZyVESLQ0RR1lvBW82pf3XNtCzH3U1PtG9xLf2991VsCZpFeicNAeIhK_PAzAvnONdD_IwsQb1q06jjllmD4rSbAXrIfwaTf9ynXHW_iI9dFd4FZmYhy8rqVd9CycOtzDYsnprrAJ_fyiKN4JbGZWI9uGwNc"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-16 min-h-screen grid grid-cols-12 gap-px bg-outline-variant/5">
+<!-- Left Column: Content (9 Cols) -->
+<div class="col-span-9 p-8 bg-surface">
+<!-- Section Header -->
+<div class="mb-8">
+<h2 class="font-headline text-3xl font-extrabold text-[#F1F5F9] tracking-tight">Auditoría Inteligente de Inconsistencias</h2>
+<div class="flex items-center mt-2 space-x-2">
+<span class="w-2 h-2 rounded-full bg-error animate-pulse"></span>
+<p class="text-sm text-on-surface-variant">15 anomalías críticas detectadas que requieren atención inmediata.</p>
+</div>
+</div>
+<!-- Top Metrics Cards -->
+<div class="grid grid-cols-4 gap-6 mb-10">
+<div class="bg-surface-container p-5 rounded-lg border-l-2 border-primary/40">
+<p class="text-xs font-medium text-outline uppercase tracking-wider mb-1">Total Anomalías</p>
+<div class="flex items-baseline space-x-2">
+<span class="text-3xl font-bold text-[#F1F5F9]">28</span>
+<span class="text-[10px] text-outline-variant px-1.5 py-0.5 bg-surface-container-low rounded">Histórico</span>
+</div>
+</div>
+<div class="bg-surface-container p-5 rounded-lg">
+<p class="text-xs font-medium text-outline uppercase tracking-wider mb-1">% Datos Afectados</p>
+<div class="flex items-baseline space-x-2">
+<span class="text-3xl font-bold text-[#F1F5F9]">2.4%</span>
+<span class="text-xs text-secondary font-medium">Optimizado</span>
+</div>
+</div>
+<div class="bg-surface-container p-5 rounded-lg border-l-2 border-[#EF4444]">
+<p class="text-xs font-medium text-outline uppercase tracking-wider mb-1">Severidad Alta</p>
+<div class="flex items-baseline space-x-2">
+<span class="text-3xl font-bold text-[#EF4444]">15</span>
+<span class="material-symbols-outlined text-[#EF4444] text-sm" data-icon="priority_high">priority_high</span>
+</div>
+</div>
+<div class="bg-surface-container p-5 rounded-lg">
+<p class="text-xs font-medium text-outline uppercase tracking-wider mb-1">Tendencia</p>
+<div class="flex items-center space-x-2 text-success">
+<span class="text-3xl font-bold text-[#F1F5F9]">5%</span>
+<span class="material-symbols-outlined text-[#4cd7f6]" data-icon="trending_down">trending_down</span>
+<span class="text-[10px] text-on-surface-variant font-medium">vs ayer</span>
+</div>
+</div>
+</div>
+<!-- Filter Bar -->
+<div class="flex flex-wrap items-center gap-4 mb-6 p-4 bg-surface-container-low rounded-lg">
+<div class="flex-1 min-w-[300px] relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline" data-icon="search">search</span>
+<input class="w-full bg-surface-container-lowest border-none rounded-md pl-10 pr-4 py-2 text-sm focus:ring-1 focus:ring-primary placeholder:text-outline/50" placeholder="Buscar por hallazgo o ID..." type="text"/>
+</div>
+<select class="bg-surface-container-lowest border-none text-xs rounded-md px-4 py-2 focus:ring-1 focus:ring-primary text-on-surface-variant">
+<option>Severidad: Todas</option>
+<option>Crítico</option>
+<option>Aviso</option>
+</select>
+<select class="bg-surface-container-lowest border-none text-xs rounded-md px-4 py-2 focus:ring-1 focus:ring-primary text-on-surface-variant">
+<option>Fuente: Todas</option>
+<option>Labs (Laboratorios)</option>
+<option>Meds (Farmacia)</option>
+<option>Sensores (IoT)</option>
+</select>
+<div class="bg-surface-container-lowest flex items-center px-4 py-2 rounded-md text-xs text-on-surface-variant cursor-pointer hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-sm mr-2" data-icon="calendar_today">calendar_today</span>
+                    Últimas 24h
+                </div>
+</div>
+<!-- Anomalies Table -->
+<div class="bg-surface-container rounded-lg overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-high text-[10px] uppercase tracking-widest text-outline">
+<th class="px-6 py-4 font-semibold">Sev</th>
+<th class="px-6 py-4 font-semibold">Tipo de Hallazgo</th>
+<th class="px-6 py-4 font-semibold">Fuente</th>
+<th class="px-6 py-4 font-semibold">Fila/ID</th>
+<th class="px-6 py-4 font-semibold">Descripción Clínica</th>
+<th class="px-6 py-4 font-semibold text-right">Acciones</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<tr class="hover:bg-surface-container-highest/30 transition-colors group cursor-pointer">
+<td class="px-6 py-4">
+<span class="material-symbols-outlined text-[#EF4444]" data-icon="error" style="font-variation-settings: 'FILL' 1;">error</span>
+</td>
+<td class="px-6 py-4 text-sm font-medium">Discordancia de Dosis</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded-sm bg-surface-container-lowest text-[10px] font-bold text-outline border border-outline-variant/20">LABS</span>
+</td>
+<td class="px-6 py-4 text-xs font-mono text-outline">#9928-XA</td>
+<td class="px-6 py-4 text-xs text-on-surface-variant leading-relaxed">Kreatinin &gt; 2.0 mg/dL detectada sin ajuste de dosis en IECA prescrito.</td>
+<td class="px-6 py-4 text-right space-x-2">
+<button class="text-[10px] font-bold text-[#2563EB] hover:bg-[#2563EB]/10 px-3 py-1.5 rounded-sm transition-all">CORREGIR</button>
+<button class="material-symbols-outlined text-outline hover:text-[#F1F5F9] text-lg" data-icon="more_vert">more_vert</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-highest/30 transition-colors group cursor-pointer">
+<td class="px-6 py-4">
+<span class="material-symbols-outlined text-orange-400" data-icon="warning" style="font-variation-settings: 'FILL' 1;">warning</span>
+</td>
+<td class="px-6 py-4 text-sm font-medium">Valor Atípico (Outlier)</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded-sm bg-surface-container-lowest text-[10px] font-bold text-outline border border-outline-variant/20">IOT</span>
+</td>
+<td class="px-6 py-4 text-xs font-mono text-outline">#4412-BT</td>
+<td class="px-6 py-4 text-xs text-on-surface-variant leading-relaxed">Frecuencia cardíaca 195 bpm durante periodo de sueño (Nocturno).</td>
+<td class="px-6 py-4 text-right space-x-2">
+<button class="text-[10px] font-bold text-[#2563EB] hover:bg-[#2563EB]/10 px-3 py-1.5 rounded-sm transition-all">CORREGIR</button>
+<button class="material-symbols-outlined text-outline hover:text-[#F1F5F9] text-lg" data-icon="more_vert">more_vert</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-highest/30 transition-colors group cursor-pointer">
+<td class="px-6 py-4">
+<span class="material-symbols-outlined text-[#EF4444]" data-icon="error" style="font-variation-settings: 'FILL' 1;">error</span>
+</td>
+<td class="px-6 py-4 text-sm font-medium">Conflicto de Medicación</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded-sm bg-surface-container-lowest text-[10px] font-bold text-outline border border-outline-variant/20">MEDS</span>
+</td>
+<td class="px-6 py-4 text-xs font-mono text-outline">#7731-CC</td>
+<td class="px-6 py-4 text-xs text-on-surface-variant leading-relaxed">Duplicidad terapéutica detectada: Warfarina y Rivaroxabán simultáneos.</td>
+<td class="px-6 py-4 text-right space-x-2">
+<button class="text-[10px] font-bold text-[#2563EB] hover:bg-[#2563EB]/10 px-3 py-1.5 rounded-sm transition-all">CORREGIR</button>
+<button class="material-symbols-outlined text-outline hover:text-[#F1F5F9] text-lg" data-icon="more_vert">more_vert</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-highest/30 transition-colors group cursor-pointer">
+<td class="px-6 py-4">
+<span class="material-symbols-outlined text-orange-400" data-icon="warning" style="font-variation-settings: 'FILL' 1;">warning</span>
+</td>
+<td class="px-6 py-4 text-sm font-medium">Unidad de Medida Invalida</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 rounded-sm bg-surface-container-lowest text-[10px] font-bold text-outline border border-outline-variant/20">LABS</span>
+</td>
+<td class="px-6 py-4 text-xs font-mono text-outline">#1028-LV</td>
+<td class="px-6 py-4 text-xs text-on-surface-variant leading-relaxed">Glucemia reportada en mol/L cuando el estándar local es mg/dL.</td>
+<td class="px-6 py-4 text-right space-x-2">
+<button class="text-[10px] font-bold text-[#2563EB] hover:bg-[#2563EB]/10 px-3 py-1.5 rounded-sm transition-all">CORREGIR</button>
+<button class="material-symbols-outlined text-outline hover:text-[#F1F5F9] text-lg" data-icon="more_vert">more_vert</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Right Column: Contextual Panel (3 Cols) -->
+<aside class="col-span-3 bg-surface-container-low p-6 border-l border-outline-variant/10 overflow-y-auto custom-scrollbar">
+<div class="sticky top-0">
+<h3 class="font-headline text-lg font-bold text-[#F1F5F9] mb-6">Contexto de Auditoría</h3>
+<!-- Distribution Chart Mini -->
+<div class="mb-8">
+<p class="text-[10px] text-outline uppercase tracking-wider font-bold mb-4">Distribución de Severidad</p>
+<div class="flex items-end space-x-2 h-32 px-2">
+<div class="flex-1 bg-error/20 border-t-2 border-error rounded-t-sm" style="height: 80%;"></div>
+<div class="flex-1 bg-orange-400/20 border-t-2 border-orange-400 rounded-t-sm" style="height: 50%;"></div>
+<div class="flex-1 bg-primary/20 border-t-2 border-primary rounded-t-sm" style="height: 30%;"></div>
+<div class="flex-1 bg-outline-variant/20 border-t-2 border-outline-variant rounded-t-sm" style="height: 15%;"></div>
+</div>
+<div class="flex justify-between mt-2 text-[9px] text-outline px-1">
+<span>CRÍT</span>
+<span>AVISO</span>
+<span>INFO</span>
+<span>BAJO</span>
+</div>
+</div>
+<!-- AI Insight Panel -->
+<div class="glass-ai rounded-lg p-5">
+<div class="flex items-center space-x-2 mb-3">
+<span class="material-symbols-outlined text-[#8B5CF6] text-xl" data-icon="psychology">psychology</span>
+<span class="text-xs font-bold text-[#F1F5F9] tracking-tight">IA Insight</span>
+</div>
+<div class="space-y-4">
+<div>
+<p class="text-[11px] leading-relaxed text-on-surface-variant italic">"El hallazgo #9928-XA fue detectado mediante el cruce de patrones bioquímicos de laboratorios HL7 v2.5 con el vademécum clínico neural."</p>
+</div>
+<div class="bg-[#1e293b]/50 p-3 rounded border border-[#8B5CF6]/20">
+<p class="text-[10px] font-bold text-secondary mb-1">RAZONAMIENTO:</p>
+<p class="text-[10px] text-on-surface-variant leading-normal">
+                                La tasa de filtración glomerular descendió un 15%, pero la dosificación de Enalapril se mantuvo constante. Riesgo potencial de hiperpotasemia.
+                            </p>
+</div>
+<button class="w-full py-2 bg-[#2563EB] text-[#F1F5F9] text-[10px] font-bold rounded-sm hover:opacity-90 transition-all flex items-center justify-center space-x-2">
+<span>APLICAR CORRECCIÓN SUGERIDA</span>
+<span class="material-symbols-outlined text-sm" data-icon="auto_fix_high">auto_fix_high</span>
+</button>
+</div>
+</div>
+<!-- Recent Activity Trace -->
+<div class="mt-10">
+<p class="text-[10px] text-outline uppercase tracking-wider font-bold mb-4">Actividad Reciente</p>
+<div class="space-y-4">
+<div class="flex space-x-3">
+<div class="w-1.5 h-1.5 rounded-full bg-primary mt-1.5"></div>
+<div>
+<p class="text-xs text-[#F1F5F9] font-medium">Escaneo completado</p>
+<p class="text-[10px] text-outline">Hace 12 min • 1.2k registros</p>
+</div>
+</div>
+<div class="flex space-x-3">
+<div class="w-1.5 h-1.5 rounded-full bg-error mt-1.5"></div>
+<div>
+<p class="text-xs text-[#F1F5F9] font-medium">Anomalía crítica ignorada</p>
+<p class="text-[10px] text-outline">Hace 45 min • ID #1102-ZX</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</aside>
+</main>
+<!-- Contextual FAB (Suppressed on this layout as per rule but keeping space if needed for actions) -->
+</body></html>

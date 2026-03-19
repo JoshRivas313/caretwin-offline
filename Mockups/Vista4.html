@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Alertas de Calidad - Clinical Intelligence</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-variant": "#2d3449",
+              "secondary-container": "#03b5d3",
+              "on-primary-fixed": "#00174b",
+              "tertiary-container": "#7d4ce7",
+              "primary-container": "#2563eb",
+              "surface-container": "#171f33",
+              "on-error-container": "#ffdad6",
+              "tertiary-fixed-dim": "#d0bcff",
+              "on-secondary": "#003640",
+              "on-tertiary-fixed-variant": "#5516be",
+              "error": "#ffb4ab",
+              "tertiary-fixed": "#e9ddff",
+              "tertiary": "#d0bcff",
+              "on-secondary-fixed": "#001f26",
+              "on-secondary-container": "#00424e",
+              "surface-container-lowest": "#060e20",
+              "primary": "#b4c5ff",
+              "inverse-primary": "#0053db",
+              "on-surface-variant": "#c3c6d7",
+              "on-primary-fixed-variant": "#003ea8",
+              "on-tertiary-container": "#f6edff",
+              "error-container": "#93000a",
+              "inverse-surface": "#dae2fd",
+              "inverse-on-surface": "#283044",
+              "surface-container-high": "#222a3d",
+              "secondary-fixed": "#acedff",
+              "surface": "#0b1326",
+              "on-background": "#dae2fd",
+              "on-surface": "#dae2fd",
+              "on-primary-container": "#eeefff",
+              "primary-fixed-dim": "#b4c5ff",
+              "primary-fixed": "#dbe1ff",
+              "surface-container-low": "#131b2e",
+              "on-primary": "#002a78",
+              "outline": "#8d90a0",
+              "on-secondary-fixed-variant": "#004e5c",
+              "surface-tint": "#b4c5ff",
+              "surface-container-highest": "#2d3449",
+              "on-error": "#690005",
+              "surface-dim": "#0b1326",
+              "outline-variant": "#434655",
+              "surface-bright": "#31394d",
+              "on-tertiary": "#3c0091",
+              "on-tertiary-fixed": "#23005c",
+              "background": "#0b1326",
+              "secondary": "#4cd7f6",
+              "secondary-fixed-dim": "#4cd7f6"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .glass-ai {
+            background: rgba(45, 52, 73, 0.6);
+            backdrop-filter: blur(20px);
+            border-top: 2px solid transparent;
+            border-image: linear-gradient(135deg, #2563EB, #06B6D4, #8B5CF6) 1;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #0b1326;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #2d3449;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="h-screen w-64 fixed left-0 top-0 z-40 bg-[#131b2e] flex flex-col py-6 px-4 font-['Inter'] text-sm font-medium">
+<div class="flex items-center gap-3 px-2 mb-8">
+<div class="w-8 h-8 rounded bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container" style="font-variation-settings: 'FILL' 1;">neurology</span>
+</div>
+<div>
+<h1 class="text-lg font-bold text-slate-100 leading-none">Neural Path</h1>
+<span class="text-[10px] uppercase tracking-widest text-slate-400">Sovereign Observer</span>
+</div>
+</div>
+<button class="mb-8 w-full py-3 px-4 rounded-lg bg-gradient-to-r from-[#2563EB] via-[#06B6D4] to-[#8B5CF6] text-white font-bold flex items-center justify-center gap-2 transition-transform active:scale-95">
+<span class="material-symbols-outlined text-sm">add</span>
+            New Analysis
+        </button>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-[#171f33] hover:text-slate-200 transition-all duration-200 ease-in-out rounded-lg" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                Overview
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-[#171f33] hover:text-slate-200 transition-all duration-200 ease-in-out rounded-lg" href="#">
+<span class="material-symbols-outlined">database</span>
+                Sources
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-[#171f33] hover:text-slate-200 transition-all duration-200 ease-in-out rounded-lg" href="#">
+<span class="material-symbols-outlined">analytics</span>
+                Anomalies
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 bg-blue-600/10 text-blue-400 font-semibold border-r-4 border-blue-600 transition-all duration-200 ease-in-out rounded-l-lg" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">notification_important</span>
+                Alertas
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-400 hover:bg-[#171f33] hover:text-slate-200 transition-all duration-200 ease-in-out rounded-lg" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Settings
+            </a>
+</nav>
+<div class="mt-auto p-4 bg-[#171f33] rounded-xl flex items-center gap-3">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="User professional portrait medical expert" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSzeACugzSE5cHRCuH9fZWCiO7HvehgGGk-dO8BwJMcFRa63Axz0owg8FaL35ojQNQHrURWFaMxXMowRhr2nWjKsyH5NQ82uqp5o7xoN_SE0nB-fJPvTLYWnQvLmp1gVvB2kEiyCPjBDhpXadqSMvsbz11qA75Bu2h5zWHkS720PMsAlE1kWRIlpdWabcSlwRqAKTSLVAwWeU-t3pdI3r2aWs4t0nDk-p7v878dNXIPC0564OFAAoGpTE-43gthzYf_2IQ-n4Qd3g"/>
+<div class="overflow-hidden">
+<p class="text-sm font-bold text-slate-100 truncate">Dr. Aris Thorne</p>
+<p class="text-[10px] text-slate-500 truncate">Lead Data Architect</p>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="ml-64 min-h-screen flex flex-col bg-surface">
+<!-- Top Navigation -->
+<header class="bg-[#0b1326] flex justify-between items-center w-full px-8 py-4 z-50 sticky top-0">
+<div class="flex items-center gap-4">
+<h2 class="font-headline text-xl font-black text-slate-100 tracking-tight">Clinical Intelligence</h2>
+<div class="h-6 w-px bg-outline-variant/30"></div>
+<div class="flex items-center gap-2 text-slate-400 text-sm">
+<span class="material-symbols-outlined text-sm">notifications_active</span>
+<span>12 Alertas Críticas pendientes</span>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative group">
+<span class="absolute inset-y-0 left-3 flex items-center text-slate-500">
+<span class="material-symbols-outlined text-lg">search</span>
+</span>
+<input class="bg-[#131b2e] border-none text-sm rounded-full pl-10 pr-4 py-2 w-64 focus:ring-1 focus:ring-primary-container transition-all" placeholder="Buscar alertas o logs..." type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-slate-400 hover:text-slate-100 transition-colors">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<button class="text-slate-400 hover:text-slate-100 transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-error rounded-full"></span>
+</button>
+</div>
+</div>
+</header>
+<div class="p-8 space-y-8 overflow-y-auto custom-scrollbar flex-1">
+<!-- Metrics Section -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-surface-container-low p-6 rounded-xl relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl">warning</span>
+</div>
+<p class="text-label-sm text-slate-400 font-medium mb-1">Alertas Activas</p>
+<div class="flex items-baseline gap-2">
+<h3 class="text-3xl font-headline font-bold text-on-surface">12</h3>
+<span class="text-xs text-error font-medium px-2 py-0.5 rounded bg-error/10">Crítico</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl">trending_up</span>
+</div>
+<p class="text-label-sm text-slate-400 font-medium mb-1">Tendencia 24h</p>
+<div class="flex items-baseline gap-2">
+<h3 class="text-3xl font-headline font-bold text-on-surface">+3</h3>
+<span class="text-xs text-secondary font-medium italic">Incremento detectado</span>
+</div>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl">check_circle</span>
+</div>
+<p class="text-label-sm text-slate-400 font-medium mb-1">Tasa de Resolución</p>
+<div class="flex items-baseline gap-2">
+<h3 class="text-3xl font-headline font-bold text-on-surface">85%</h3>
+<div class="flex-1 h-1 bg-surface-container ml-4 rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[85%]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Filters Bar -->
+<div class="flex flex-wrap items-center gap-4 py-2">
+<span class="text-xs font-bold text-slate-500 uppercase tracking-widest">Filtrar por:</span>
+<div class="flex gap-2">
+<button class="px-4 py-1.5 rounded-full bg-surface-container-high border border-outline-variant/20 text-xs font-medium text-on-surface hover:border-primary-container transition-colors flex items-center gap-2">
+                        Prioridad <span class="material-symbols-outlined text-sm">expand_more</span>
+</button>
+<button class="px-4 py-1.5 rounded-full bg-surface-container-high border border-outline-variant/20 text-xs font-medium text-on-surface hover:border-primary-container transition-colors flex items-center gap-2">
+                        Fuente <span class="material-symbols-outlined text-sm">expand_more</span>
+</button>
+<button class="px-4 py-1.5 rounded-full bg-surface-container-high border border-outline-variant/20 text-xs font-medium text-on-surface hover:border-primary-container transition-colors flex items-center gap-2">
+                        Tipo de Error <span class="material-symbols-outlined text-sm">expand_more</span>
+</button>
+</div>
+<div class="ml-auto flex items-center gap-2 text-xs text-slate-500">
+<span class="material-symbols-outlined text-sm">history</span>
+                    Última actualización: hace 4 minutos
+                </div>
+</div>
+<!-- Alerts Central List -->
+<div class="space-y-4 pb-12">
+<!-- Critical Alert -->
+<div class="bg-surface-container p-1 rounded-xl group transition-all duration-300 hover:bg-surface-container-high">
+<div class="flex items-start gap-4 p-5">
+<div class="w-10 h-10 rounded-lg bg-[#EF4444]/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[#EF4444]" style="font-variation-settings: 'FILL' 1;">error</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-1">
+<h4 class="text-sm font-bold text-slate-100">Case_ID duplicado en Labs_v2</h4>
+<span class="text-[10px] font-bold text-[#EF4444] uppercase tracking-tighter bg-[#EF4444]/10 px-2 py-0.5 rounded">Prioridad Crítica</span>
+</div>
+<p class="text-xs text-slate-400 leading-relaxed mb-4">Se han detectado 458 registros con identificadores de caso redundantes en el repositorio de laboratorio v2. Esto afecta la integridad de la unión paciente-resultado.</p>
+<div class="flex items-center gap-3">
+<button class="bg-[#EF4444] hover:bg-[#dc2626] text-white text-[11px] font-bold px-4 py-2 rounded transition-colors uppercase tracking-wide">Corregir</button>
+<button class="bg-surface-container-highest/50 hover:bg-surface-container-highest text-slate-300 text-[11px] font-bold px-4 py-2 rounded transition-colors uppercase tracking-wide">Ignorar</button>
+<button class="text-slate-500 hover:text-slate-300 transition-colors">
+<span class="material-symbols-outlined text-lg">notifications_off</span>
+</button>
+</div>
+</div>
+<div class="text-right shrink-0">
+<p class="text-[10px] text-slate-500 font-mono">ID: ALRT-9921</p>
+<p class="text-[10px] text-slate-500">hace 12 min</p>
+</div>
+</div>
+</div>
+<!-- AI Insight Alert (Glassmorphism) -->
+<div class="glass-ai rounded-xl p-1 group transition-all duration-300 relative">
+<div class="absolute -top-1 right-8 bg-gradient-to-r from-primary-container to-tertiary-container px-3 py-0.5 rounded-full text-[9px] font-black uppercase tracking-widest text-white shadow-lg">AI Engine</div>
+<div class="flex items-start gap-4 p-5">
+<div class="w-10 h-10 rounded-lg bg-tertiary/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-1">
+<h4 class="text-sm font-bold text-slate-100">Confianza Mapeo CRP &lt; 80%</h4>
+<span class="text-[10px] font-bold text-tertiary-fixed-dim uppercase tracking-tighter bg-tertiary/10 px-2 py-0.5 rounded">Neural Insight</span>
+</div>
+<p class="text-xs text-slate-400 leading-relaxed mb-4">El modelo de lenguaje clínico ha marcado 1.2k filas de Proteína C Reactiva (CRP) con baja confianza de normalización. Sugiere revisión manual de unidades (mg/L vs g/dL).</p>
+<div class="flex items-center gap-3">
+<button class="bg-gradient-to-r from-primary-container to-tertiary-container hover:opacity-90 text-white text-[11px] font-bold px-4 py-2 rounded transition-colors uppercase tracking-wide">Revisar Mapeo</button>
+<button class="bg-surface-container-highest/50 hover:bg-surface-container-highest text-slate-300 text-[11px] font-bold px-4 py-2 rounded transition-colors uppercase tracking-wide">Ignorar</button>
+<button class="text-slate-500 hover:text-slate-300 transition-colors">
+<span class="material-symbols-outlined text-lg">notifications_off</span>
+</button>
+</div>
+</div>
+<div class="text-right shrink-0">
+<p class="text-[10px] text-slate-500 font-mono">ID: AI-8802</p>
+<p class="text-[10px] text-slate-500">hace 35 min</p>
+</div>
+</div>
+</div>
+<!-- Quality Alert -->
+<div class="bg-surface-container p-1 rounded-xl group transition-all duration-300 hover:bg-surface-container-high border-l-4 border-[#F59E0B]">
+<div class="flex items-start gap-4 p-5">
+<div class="w-10 h-10 rounded-lg bg-[#F59E0B]/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[#F59E0B]" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-1">
+<h4 class="text-sm font-bold text-slate-100">Nulos detectados en columna fall_event</h4>
+<span class="text-[10px] font-bold text-[#F59E0B] uppercase tracking-tighter bg-[#F59E0B]/10 px-2 py-0.5 rounded">Calidad de Datos</span>
+</div>
+<p class="text-xs text-slate-400 leading-relaxed mb-4">Se identificó un aumento del 12% en valores nulos para la columna 'fall_event' en la última ingesta de datos del ala de geriatría. Posible fallo en sensor IOT.</p>
+<div class="flex items-center gap-3">
+<button class="bg-[#F59E0B] hover:bg-[#d97706] text-white text-[11px] font-bold px-4 py-2 rounded transition-colors uppercase tracking-wide">Corregir</button>
+<button class="bg-surface-container-highest/50 hover:bg-surface-container-highest text-slate-300 text-[11px] font-bold px-4 py-2 rounded transition-colors uppercase tracking-wide">Ignorar</button>
+<button class="text-slate-500 hover:text-slate-300 transition-colors">
+<span class="material-symbols-outlined text-lg">notifications_off</span>
+</button>
+</div>
+</div>
+<div class="text-right shrink-0">
+<p class="text-[10px] text-slate-500 font-mono">ID: QAL-4410</p>
+<p class="text-[10px] text-slate-500">hace 2 horas</p>
+</div>
+</div>
+</div>
+<!-- Another Data Alert -->
+<div class="bg-surface-container p-1 rounded-xl group transition-all duration-300 hover:bg-surface-container-high">
+<div class="flex items-start gap-4 p-5">
+<div class="w-10 h-10 rounded-lg bg-secondary/10 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">dataset</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-1">
+<h4 class="text-sm font-bold text-slate-100">Inconsistencia de Formato en Fecha_Nacimiento</h4>
+<span class="text-[10px] font-bold text-secondary-fixed-dim uppercase tracking-tighter bg-secondary/10 px-2 py-0.5 rounded">Advertencia</span>
+</div>
+<p class="text-xs text-slate-400 leading-relaxed mb-4">Varios registros de la fuente EHR_South presentan formato MM-DD-YYYY en lugar del estándar ISO 8601 requerido por el Data Lake.</p>
+<div class="flex items-center gap-3">
+<button class="bg-secondary-container hover:bg-secondary text-on-secondary-container text-[11px] font-bold px-4 py-2 rounded transition-colors uppercase tracking-wide">Normalizar</button>
+<button class="bg-surface-container-highest/50 hover:bg-surface-container-highest text-slate-300 text-[11px] font-bold px-4 py-2 rounded transition-colors uppercase tracking-wide">Ignorar</button>
+<button class="text-slate-500 hover:text-slate-300 transition-colors">
+<span class="material-symbols-outlined text-lg">notifications_off</span>
+</button>
+</div>
+</div>
+<div class="text-right shrink-0">
+<p class="text-[10px] text-slate-500 font-mono">ID: FMT-2101</p>
+<p class="text-[10px] text-slate-500">hace 5 horas</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating AI Prompt (Contextual) -->
+<div class="fixed bottom-8 right-8 z-50">
+<button class="w-14 h-14 rounded-full bg-gradient-to-tr from-primary-container to-tertiary-container shadow-2xl flex items-center justify-center hover:scale-110 transition-transform group">
+<span class="material-symbols-outlined text-white text-3xl group-hover:rotate-12 transition-transform">bolt</span>
+</button>
+</div>
+</body></html>

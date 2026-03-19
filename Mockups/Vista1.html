@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Smart Health Data Mapping - Overview</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Manrope:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary-fixed": "#e9ddff",
+              "on-tertiary": "#3c0091",
+              "error-container": "#93000a",
+              "secondary-fixed": "#acedff",
+              "on-tertiary-container": "#f6edff",
+              "on-tertiary-fixed": "#23005c",
+              "surface-bright": "#31394d",
+              "on-primary": "#002a78",
+              "surface-tint": "#b4c5ff",
+              "outline-variant": "#434655",
+              "error": "#ffb4ab",
+              "on-tertiary-fixed-variant": "#5516be",
+              "primary": "#b4c5ff",
+              "on-primary-container": "#eeefff",
+              "on-surface": "#dae2fd",
+              "on-secondary-fixed-variant": "#004e5c",
+              "primary-fixed-dim": "#b4c5ff",
+              "tertiary-fixed-dim": "#d0bcff",
+              "inverse-surface": "#dae2fd",
+              "on-secondary-fixed": "#001f26",
+              "primary-fixed": "#dbe1ff",
+              "on-error": "#690005",
+              "on-primary-fixed": "#00174b",
+              "surface-container": "#171f33",
+              "primary-container": "#2563eb",
+              "on-error-container": "#ffdad6",
+              "background": "#0b1326",
+              "surface": "#0b1326",
+              "surface-container-low": "#131b2e",
+              "secondary-fixed-dim": "#4cd7f6",
+              "secondary-container": "#03b5d3",
+              "outline": "#8d90a0",
+              "surface-variant": "#2d3449",
+              "secondary": "#4cd7f6",
+              "on-secondary": "#003640",
+              "on-surface-variant": "#c3c6d7",
+              "tertiary-container": "#7d4ce7",
+              "on-secondary-container": "#00424e",
+              "surface-container-lowest": "#060e20",
+              "surface-container-high": "#222a3d",
+              "surface-container-highest": "#2d3449",
+              "surface-dim": "#0b1326",
+              "tertiary": "#d0bcff",
+              "inverse-primary": "#0053db",
+              "on-primary-fixed-variant": "#003ea8",
+              "on-background": "#dae2fd",
+              "inverse-on-surface": "#283044"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-panel {
+            background: rgba(45, 52, 73, 0.6);
+            backdrop-filter: blur(20px);
+        }
+        .ai-glow {
+            box-shadow: 0 0 15px 0px rgba(37, 99, 235, 0.2);
+        }
+        .main-gradient-bg {
+            background: linear-gradient(135deg, #2563EB, #06B6D4, #8B5CF6);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary/30">
+<!-- SideNavBar Shell -->
+<aside class="h-screen w-64 fixed left-0 top-0 z-40 bg-[#131b2e] flex flex-col py-6 px-4 gap-2 no-border">
+<div class="mb-8 px-2">
+<h1 class="text-[#f1f5f9] font-['Manrope'] font-bold text-xl tracking-tight">Intelligence Suite</h1>
+<p class="text-xs text-outline font-label uppercase tracking-widest mt-1">Clinical Node Alpha</p>
+</div>
+<nav class="flex-1 space-y-1">
+<!-- Active State: Overview -->
+<a class="flex items-center gap-3 px-3 py-2.5 bg-[#2563EB]/10 text-[#2563EB] border-r-4 border-[#2563EB] font-['Inter'] text-sm font-medium tracking-wide active:translate-x-1 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-[#434655] hover:bg-[#171f33] hover:text-[#f1f5f9] font-['Inter'] text-sm font-medium tracking-wide active:translate-x-1 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="database">database</span>
+<span>Fuentes de Datos</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-[#434655] hover:bg-[#171f33] hover:text-[#f1f5f9] font-['Inter'] text-sm font-medium tracking-wide active:translate-x-1 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span>Calidad y Anomalías</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-[#434655] hover:bg-[#171f33] hover:text-[#f1f5f9] font-['Inter'] text-sm font-medium tracking-wide active:translate-x-1 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+<span>Mapeo IA</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-[#434655] hover:bg-[#171f33] hover:text-[#f1f5f9] font-['Inter'] text-sm font-medium tracking-wide active:translate-x-1 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Ajustes</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 border-t border-outline-variant/10 flex items-center gap-3 px-2">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="User profile avatar placeholder" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZccwHwIwAxx5z3JfE9_5BYsfdABtNSIL5mFeSdueoSxUvyTUQAX1wGH9VZIjJKfRF_CRleafwiIHjv7mpt9oagwlIrWUNZCNn1FJ_QDQDiLFA_xU9FJhP2452jB-HhxGe8uR6d_x3JDaTa9DSHO4woiJeIAX41Cstu5D6PSugP104I5DpTnM1nP2hBG8viYIj8qEaLxChkB0Wc6wDIYWdDwdBK43KvRcDrKU5V8baPXJEYmCoD2Sv-SkUxW2chBKTL_ewFtqt6vQ"/>
+</div>
+<div class="flex flex-col">
+<span class="text-xs font-bold text-on-surface">Analista Senior</span>
+<span class="text-[10px] text-outline">ID: NODE-442</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<main class="ml-64 min-h-screen flex flex-col">
+<!-- TopAppBar Shell -->
+<header class="docked full-width top-0 sticky z-50 bg-[#0b1326] shadow-[0_32px_32px_rgba(0,0,0,0.08)] flex justify-between items-center w-full px-6 py-3">
+<div class="flex items-center gap-8">
+<span class="text-xl font-extrabold text-[#f1f5f9] tracking-tighter font-headline">Smart Health Data Mapping</span>
+<div class="relative hidden lg:block">
+<span class="absolute inset-y-0 left-0 flex items-center pl-3 text-outline">
+<span class="material-symbols-outlined text-sm" data-icon="search">search</span>
+</span>
+<input class="bg-[#131b2e] border-none rounded-lg py-1.5 pl-10 pr-4 text-sm w-64 focus:ring-1 focus:ring-primary-container" placeholder="Buscar registros..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-2 px-4 py-2 main-gradient-bg text-on-primary-container text-sm font-bold rounded-lg active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-lg" data-icon="upload">upload</span>
+<span>Subir Datos</span>
+</button>
+<div class="flex items-center gap-1">
+<button class="p-2 text-[#434655] hover:text-[#f1f5f9] hover:bg-[#2d3449] rounded-lg transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-[#434655] hover:text-[#f1f5f9] hover:bg-[#2d3449] rounded-lg transition-colors">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Canvas Area -->
+<div class="p-8 space-y-8">
+<!-- Top Metric Cards Grid (4 Columns) -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Calidad Global -->
+<div class="bg-surface-container p-5 rounded-xl border-l-4 border-green-500/50">
+<div class="flex justify-between items-start mb-2">
+<span class="text-xs font-label text-outline uppercase tracking-wider">Calidad Global de Datos</span>
+<span class="material-symbols-outlined text-green-400 text-xl" data-icon="verified">verified</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-headline font-bold text-on-surface">94.2%</span>
+<span class="text-[10px] text-green-400 font-bold bg-green-400/10 px-1 rounded">+2.1%</span>
+</div>
+<p class="text-[10px] text-outline mt-1 italic">Índice optimizado (Success)</p>
+</div>
+<!-- Archivos Procesados -->
+<div class="bg-surface-container p-5 rounded-xl border-l-4 border-primary/50">
+<div class="flex justify-between items-start mb-2">
+<span class="text-xs font-label text-outline uppercase tracking-wider">Archivos Procesados</span>
+<span class="material-symbols-outlined text-primary text-xl" data-icon="inventory_2">inventory_2</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-headline font-bold text-on-surface">1,248</span>
+</div>
+<p class="text-[10px] text-outline mt-1">Total acumulado clínico</p>
+</div>
+<!-- Anomalías Detectadas -->
+<div class="bg-surface-container p-5 rounded-xl border-l-4 border-yellow-500/50">
+<div class="flex justify-between items-start mb-2">
+<span class="text-xs font-label text-outline uppercase tracking-wider">Anomalías Detectadas</span>
+<span class="material-symbols-outlined text-yellow-400 text-xl" data-icon="warning">warning</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-headline font-bold text-on-surface">12</span>
+</div>
+<p class="text-[10px] text-yellow-400 mt-1 font-medium">Requieren revisión (Warning)</p>
+</div>
+<!-- Confianza LLM Mapping -->
+<div class="bg-surface-container p-5 rounded-xl border-l-4 border-[#8B5CF6]/50 ai-glow">
+<div class="flex justify-between items-start mb-2">
+<span class="text-xs font-label text-outline uppercase tracking-wider">Confianza LLM Mapping</span>
+<span class="material-symbols-outlined text-[#8B5CF6] text-xl" data-icon="neurology">neurology</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="text-3xl font-headline font-bold text-on-surface">88%</span>
+</div>
+<p class="text-[10px] text-[#8B5CF6] mt-1 font-bold">Accent IA Active</p>
+</div>
+</div>
+<!-- Bento Layout Content -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Hero Visualization Section (8 Cols) -->
+<section class="col-span-12 lg:col-span-8 space-y-6">
+<div class="bg-surface-container-low rounded-xl p-8 relative overflow-hidden min-h-[400px]">
+<div class="relative z-10 h-full flex flex-col">
+<h2 class="text-2xl font-headline font-extrabold text-on-primary-container mb-2">Armonización Global de Datos</h2>
+<p class="text-outline text-sm max-w-md mb-8">Visualización en tiempo real del motor de mapeo neuronal procesando flujos clínicos Alpha-X.</p>
+<div class="flex-1 w-full bg-[#0b1326]/40 rounded-lg flex items-end p-4 gap-2 border border-outline-variant/5">
+<!-- Abstract Chart Representation -->
+<div class="w-full h-32 bg-primary/20 rounded-t-sm relative">
+<div class="absolute bottom-0 left-0 w-full h-3/4 main-gradient-bg opacity-40 rounded-t-sm"></div>
+</div>
+<div class="w-full h-48 bg-primary/20 rounded-t-sm relative">
+<div class="absolute bottom-0 left-0 w-full h-1/2 main-gradient-bg opacity-40 rounded-t-sm"></div>
+</div>
+<div class="w-full h-40 bg-primary/20 rounded-t-sm relative">
+<div class="absolute bottom-0 left-0 w-full h-4/5 main-gradient-bg opacity-40 rounded-t-sm"></div>
+</div>
+<div class="w-full h-56 bg-primary/20 rounded-t-sm relative">
+<div class="absolute bottom-0 left-0 w-full h-2/3 main-gradient-bg opacity-40 rounded-t-sm"></div>
+</div>
+<div class="w-full h-24 bg-primary/20 rounded-t-sm relative">
+<div class="absolute bottom-0 left-0 w-full h-1/3 main-gradient-bg opacity-40 rounded-t-sm"></div>
+</div>
+</div>
+<div class="mt-4 flex justify-between items-center text-xs font-label text-outline">
+<span>Periodo: Últimas 24h</span>
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-secondary"></span> Índice de Salud Clínica</span>
+</div>
+</div>
+<!-- Background Pattern Decor -->
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary-container/10 blur-[100px]"></div>
+</div>
+<!-- Data Axes Section -->
+<div class="bg-surface-container p-6 rounded-xl">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-lg font-headline font-bold text-on-surface">Ejes de Datos &amp; Completitud</h3>
+<span class="text-[10px] text-outline uppercase tracking-widest font-label">Nivel de Integración: Alto</span>
+</div>
+<div class="space-y-4">
+<!-- Row 1: Labs -->
+<div class="flex items-center gap-4 group hover:bg-surface-variant/20 p-2 rounded-lg transition-colors">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="science">science</span>
+</div>
+<div class="flex-1 grid grid-cols-4 items-center gap-4">
+<span class="text-sm font-medium">Labs</span>
+<div class="flex items-center gap-2">
+<div class="flex-1 h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-green-400 w-[98%]"></div>
+</div>
+<span class="text-[10px] font-bold">98%</span>
+</div>
+<span class="text-[10px] font-bold text-green-400 bg-green-400/10 px-2 py-0.5 rounded-full justify-self-center">SUCCESS</span>
+<div class="flex items-center gap-1 justify-self-end text-outline">
+<span class="text-[10px]">Auto:</span>
+<span class="material-symbols-outlined text-sm text-green-400" data-icon="check_circle">check_circle</span>
+</div>
+</div>
+</div>
+<!-- Row 2: Motion -->
+<div class="flex items-center gap-4 group hover:bg-surface-variant/20 p-2 rounded-lg transition-colors">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary" data-icon="directions_run">directions_run</span>
+</div>
+<div class="flex-1 grid grid-cols-4 items-center gap-4">
+<span class="text-sm font-medium">Motion (Sensors)</span>
+<div class="flex items-center gap-2">
+<div class="flex-1 h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-yellow-400 w-[72%]"></div>
+</div>
+<span class="text-[10px] font-bold">72%</span>
+</div>
+<span class="text-[10px] font-bold text-yellow-400 bg-yellow-400/10 px-2 py-0.5 rounded-full justify-self-center">WARNING</span>
+<div class="flex items-center gap-1 justify-self-end text-outline">
+<span class="text-[10px]">Auto:</span>
+<span class="material-symbols-outlined text-sm text-green-400" data-icon="check_circle">check_circle</span>
+</div>
+</div>
+</div>
+<!-- Row 3: Meds -->
+<div class="flex items-center gap-4 group hover:bg-surface-variant/20 p-2 rounded-lg transition-colors">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary" data-icon="medication">medication</span>
+</div>
+<div class="flex-1 grid grid-cols-4 items-center gap-4">
+<span class="text-sm font-medium">Meds</span>
+<div class="flex items-center gap-2">
+<div class="flex-1 h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-green-400 w-[95%]"></div>
+</div>
+<span class="text-[10px] font-bold">95%</span>
+</div>
+<span class="text-[10px] font-bold text-green-400 bg-green-400/10 px-2 py-0.5 rounded-full justify-self-center">SUCCESS</span>
+<div class="flex items-center gap-1 justify-self-end text-outline">
+<span class="text-[10px]">Auto:</span>
+<span class="material-symbols-outlined text-sm text-green-400" data-icon="check_circle">check_circle</span>
+</div>
+</div>
+</div>
+<!-- Row 4: EPA -->
+<div class="flex items-center gap-4 group hover:bg-surface-variant/20 p-2 rounded-lg transition-colors">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-error" data-icon="fact_check">fact_check</span>
+</div>
+<div class="flex-1 grid grid-cols-4 items-center gap-4">
+<span class="text-sm font-medium">EPA Eval</span>
+<div class="flex items-center gap-2">
+<div class="flex-1 h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-error w-[41%]"></div>
+</div>
+<span class="text-[10px] font-bold">41%</span>
+</div>
+<span class="text-[10px] font-bold text-error bg-error/10 px-2 py-0.5 rounded-full justify-self-center">ERROR</span>
+<div class="flex items-center gap-1 justify-self-end text-outline">
+<span class="text-[10px]">Auto:</span>
+<span class="material-symbols-outlined text-sm text-outline" data-icon="cancel">cancel</span>
+</div>
+</div>
+</div>
+<!-- Row 5: Clinical Notes -->
+<div class="flex items-center gap-4 group hover:bg-surface-variant/20 p-2 rounded-lg transition-colors">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-fixed" data-icon="description">description</span>
+</div>
+<div class="flex-1 grid grid-cols-4 items-center gap-4">
+<span class="text-sm font-medium">Notas Clínicas</span>
+<div class="flex items-center gap-2">
+<div class="flex-1 h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-primary-container w-[89%]"></div>
+</div>
+<span class="text-[10px] font-bold">89%</span>
+</div>
+<span class="text-[10px] font-bold text-on-surface bg-surface-container-high px-2 py-0.5 rounded-full justify-self-center">PROCESSING</span>
+<div class="flex items-center gap-1 justify-self-end text-outline">
+<span class="text-[10px]">Auto:</span>
+<span class="material-symbols-outlined text-sm text-green-400" data-icon="check_circle">check_circle</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Side Panel (4 Cols) -->
+<aside class="col-span-12 lg:col-span-4 space-y-6">
+<!-- IA Panel: Mapping Engine -->
+<div class="bg-surface-container-highest/60 glass-panel rounded-xl p-6 border-t-2 border-[#8B5CF6] ai-glow">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-10 h-10 rounded-full bg-[#8B5CF6]/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-[#8B5CF6]" data-icon="psychology">psychology</span>
+</div>
+<div>
+<h4 class="text-sm font-headline font-bold">Motor de Mapeo Inteligente</h4>
+<span class="text-[10px] text-[#8B5CF6] font-bold tracking-widest uppercase">Offline Architecture</span>
+</div>
+</div>
+<p class="text-xs text-outline mb-6 leading-relaxed">Red neuronal entrenada en terminología clínica local. Listo para orquestar la siguiente carga de datos sin latencia externa.</p>
+<div class="bg-black/20 rounded-lg p-3 mb-6">
+<div class="flex justify-between items-center text-[10px] mb-2">
+<span class="text-outline">Estado del Sistema</span>
+<span class="text-green-400 font-bold">Listo para reprocesar</span>
+</div>
+<div class="flex gap-1">
+<div class="h-1 flex-1 bg-green-500 rounded-full"></div>
+<div class="h-1 flex-1 bg-green-500 rounded-full"></div>
+<div class="h-1 flex-1 bg-green-500 rounded-full opacity-30"></div>
+</div>
+</div>
+<button class="w-full py-2.5 rounded-lg border border-[#8B5CF6]/30 text-[#8B5CF6] text-xs font-bold hover:bg-[#8B5CF6]/10 transition-colors uppercase tracking-widest">
+                            Configurar Pesos IA
+                        </button>
+</div>
+<!-- Recent Activity Card -->
+<div class="bg-surface-container p-6 rounded-xl">
+<h4 class="text-sm font-headline font-bold mb-4">Actividad del Nodo</h4>
+<div class="space-y-4">
+<div class="flex gap-3">
+<div class="mt-1 w-1.5 h-1.5 rounded-full bg-primary-container shrink-0"></div>
+<div>
+<p class="text-xs font-medium">Mapeo completo: HL7-V2 Batch #902</p>
+<span class="text-[10px] text-outline">Hace 12 min • 450 registros</span>
+</div>
+</div>
+<div class="flex gap-3">
+<div class="mt-1 w-1.5 h-1.5 rounded-full bg-yellow-400 shrink-0"></div>
+<div>
+<p class="text-xs font-medium">Conflicto de esquema detectado</p>
+<span class="text-[10px] text-outline">Hace 45 min • EPA Evaluación Card</span>
+</div>
+</div>
+<div class="flex gap-3">
+<div class="mt-1 w-1.5 h-1.5 rounded-full bg-green-400 shrink-0"></div>
+<div>
+<p class="text-xs font-medium">Backup clínico completado</p>
+<span class="text-[10px] text-outline">Hace 2 horas • Node Alpha</span>
+</div>
+</div>
+</div>
+<button class="w-full mt-6 text-[10px] text-outline hover:text-on-surface transition-colors font-bold uppercase tracking-widest">Ver Log Completo</button>
+</div>
+<!-- System Status Map Representation -->
+<div class="bg-surface-container rounded-xl overflow-hidden">
+<div class="p-4 bg-surface-container-high/50 flex justify-between items-center">
+<span class="text-xs font-bold">Cobertura de Nodo</span>
+<span class="text-[10px] px-2 py-0.5 bg-primary/10 text-primary rounded-full">Sincronizado</span>
+</div>
+<div class="h-32 bg-surface-container-lowest relative overflow-hidden">
+<!-- Placeholder for a map/node visualization -->
+<img alt="Data coverage map" class="w-full h-full object-cover opacity-20 grayscale contrast-125" data-alt="Technical data node map visualization" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPWLIrUejUxH14ZTwLvQGCkMRf5hS9uONAQ-LqghnMvJyyGIft_qfBhs5Uzqdtx3tvTd4THlEXUl1GoUV3ODttCoj0llMO0QbBSEUZuxlSnm8RHYV1MJLOW5aBoyddG4wWP6nbCD1W1pi7Mx9mxlMRmzqQH02gdf21jXhMl39thX6NEzFaFMU71KE7DPkX0EsWxh_Z_1p4klNNh8InFfVAtdYJcs85I_hnh0QLmitHOp5alIQqz1qjfCx8t6p7kFHoc-NtC3gEXfg"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="relative">
+<div class="w-4 h-4 bg-primary rounded-full animate-ping opacity-75"></div>
+<div class="w-4 h-4 bg-primary rounded-full absolute top-0 left-0"></div>
+</div>
+</div>
+</div>
+<div class="p-4 text-center">
+<span class="text-[10px] text-outline">Localización: Clinical Hub Madrid</span>
+</div>
+</div>
+</aside>
+</div>
+</div>
+</main>
+</body></html>
