@@ -1,0 +1,35 @@
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    volumes:
+      # Challenge data (read-only) — seeder reads from here
+      - ./epaCC-START-Hack-2026:/data/challenge:ro
+      # Persistent storage for uploads and DB across container restarts
+      - caretwin-uploads:/data/uploads
+      - caretwin-db:/data/db
+    environment:
+      - DATABASE_URL=sqlite:////data/db/caretwin.db
+      - UPLOAD_DIR=/data/uploads
+      - DATA_DIR=/data/challenge
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8000/ingestion/files"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    environment:
+      # The browser fetches the API from the HOST machine, so localhost:8000 is correct
+      - NEXT_PUBLIC_API_URL=http://localhost:8000
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  caretwin-uploads:
+  caretwin-db:

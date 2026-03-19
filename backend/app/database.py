@@ -1,8 +1,9 @@
 from sqlalchemy import create_engine, Column, Integer, String, Float, Text, DateTime, ForeignKey, Boolean, JSON
 from sqlalchemy.orm import DeclarativeBase, relationship, sessionmaker
 from datetime import datetime
+import os
 
-DATABASE_URL = "sqlite:///./caretwin.db"
+DATABASE_URL = os.environ.get("DATABASE_URL", "sqlite:///./caretwin.db")
 
 engine = create_engine(DATABASE_URL, connect_args={"check_same_thread": False})
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
