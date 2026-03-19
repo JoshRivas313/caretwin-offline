@@ -40,7 +40,7 @@ export default function OverviewPage() {
 
   const handleFiles = async (incoming: FileList | File[]) => {
     const arr = Array.from(incoming).filter(f =>
-      [".csv",".xlsx",".xls",".txt"].some(e => f.name.toLowerCase().endsWith(e)));
+      [".csv",".xlsx",".xls",".txt",".pdf",".docx"].some(e => f.name.toLowerCase().endsWith(e)));
     if (!arr.length) return;
     setUploading(true);
     for (const file of arr) { try { await uploadFile(file); } catch {} }
