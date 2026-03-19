@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 
 from app.database import SourceFile
 from app.config import UPLOAD_DIR, MISSING_VALUE_STRINGS
+from app.services.multilingual_nlp import detect_lang
 
 
 # ─── Encoding detection ───────────────────────────────────────────────────────
@@ -221,6 +222,12 @@ def ingest_file(file_path: str, original_filename: str) -> dict:
 
     category = infer_category(df.columns.tolist())
 
+    # Detect language from column names + sample data
+    all_text = " ".join(df.columns.tolist())
+    for c_info in columns_info:
+        all_text += " " + " ".join(str(v) for v in c_info.get("sample_values", []))
+    detected_language = detect_lang(all_text)
+
     return {
         "row_count": len(df),
         "col_count": len(df.columns),
@@ -230,6 +237,7 @@ def ingest_file(file_path: str, original_filename: str) -> dict:
         "duplicate_pct": dup_pct,
         "inferred_category": category,
         "header_corrupted": header_corrupted,
+        "detected_language": detected_language,
         "columns": columns_info,
         "key_columns": [c["name"] for c in columns_info if c["is_possible_id"]],
     }
@@ -249,6 +257,7 @@ def save_file_record(db: Session, file_path: str, original_filename: str, profil
         duplicate_pct=profile["duplicate_pct"],
         inferred_category=profile["inferred_category"],
         header_corrupted=profile["header_corrupted"],
+        detected_language=profile.get("detected_language", "en"),
         status="profiled",
         profile_json=profile,
         columns_json=profile["columns"],

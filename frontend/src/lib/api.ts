@@ -81,6 +81,7 @@ export interface SourceFile {
   duplicate_pct: number;
   inferred_category: string;
   header_corrupted: boolean;
+  detected_language?: string;
   status: string;
   upload_time: string;
   profile_json: FileProfile | null;

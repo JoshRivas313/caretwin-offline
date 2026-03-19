@@ -17,6 +17,9 @@ const CATEGORY_COLORS: Record<string, string> = {
   icd_ops: "#f59e0b", epa: "#ec4899", device: "#3b82f6",
   demographics: "#14b8a6", unknown: "#6b7280",
 };
+const LANG_FLAGS: Record<string, string> = {
+  de: "🇩🇪", en: "🇬🇧", fr: "🇫🇷", it: "🇮🇹", es: "🇪🇸",
+};
 const SEVERITY_ICON: Record<string, React.ReactNode> = {
   critical: <XCircle size={14} className="text-red-400" />,
   warning: <AlertTriangle size={14} className="text-yellow-400" />,
@@ -93,7 +96,10 @@ export default function OverviewPage() {
                   <FileText size={16} className="shrink-0" style={{color:CATEGORY_COLORS[f.inferred_category]??"#6b7280"}}/>
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-medium text-white truncate">{f.original_filename}</p>
-                    <p className="text-[10px]" style={{color:"#8d90a0"}}>{f.row_count?.toLocaleString()} rows · {f.col_count} cols · {f.inferred_category}</p>
+                    <p className="text-[10px]" style={{color:"#8d90a0"}}>
+                      {f.row_count?.toLocaleString()} rows · {f.col_count} cols · {f.inferred_category}
+                      {f.detected_language && <span className="ml-1 font-bold">{LANG_FLAGS[f.detected_language] || f.detected_language.toUpperCase()} {f.detected_language.toUpperCase()}</span>}
+                    </p>
                   </div>
                   {statusIcon(f)}
                   {f.status==="profiled"&&<button onClick={e=>{e.stopPropagation();handleProcess(f.id);}} className="text-[10px] px-2 py-1 rounded bg-blue-600 text-white font-bold hover:bg-blue-700">{processingId===f.id?<Loader2 size={10} className="animate-spin"/>:"Process"}</button>}

@@ -21,6 +21,7 @@ class SourceFileOut(BaseModel):
     duplicate_pct: Optional[float]
     inferred_category: Optional[str]
     header_corrupted: bool
+    detected_language: Optional[str] = "en"
     status: str
     upload_time: datetime
     profile_json: Optional[Any]

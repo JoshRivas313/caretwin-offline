@@ -27,6 +27,7 @@ class SourceFile(Base):
     duplicate_pct = Column(Float)
     inferred_category = Column(String)
     header_corrupted = Column(Boolean, default=False)
+    detected_language = Column(String, default="en")  # de, en, fr, etc.
     status = Column(String, default="uploaded")  # uploaded, profiled, mapped, quality_checked
     upload_time = Column(DateTime, default=datetime.utcnow)
     file_path = Column(String)
