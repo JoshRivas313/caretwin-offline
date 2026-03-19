@@ -15,7 +15,14 @@ def build_cases(db: Session = Depends(get_db)):
 
 @router.get("/")
 def list_cases(skip: int = 0, limit: int = 50, db: Session = Depends(get_db)):
+    from sqlalchemy import func
     cases = db.query(CanonicalCase).offset(skip).limit(limit).all()
+    issue_counts = dict(
+        db.query(DataQualityIssue.source_file_id, func.count(DataQualityIssue.id))
+        .filter(DataQualityIssue.status == "open")
+        .group_by(DataQualityIssue.source_file_id)
+        .all()
+    )
     return [
         {
             "id": c.id,
@@ -23,6 +30,7 @@ def list_cases(skip: int = 0, limit: int = 50, db: Session = Depends(get_db)):
             "patient_id": c.patient_id_normalized,
             "trust_score": c.trust_score,
             "source_ids": c.source_case_ids,
+            "quality_issues": issue_counts.get(c.id, 0),
         }
         for c in cases
     ]

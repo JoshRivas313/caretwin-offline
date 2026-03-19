@@ -33,10 +33,11 @@ REGEX_PATTERNS = [
     (r"(fall_event|sturz|fall)", "device_fall_event"),
     (r"(movement_index|movement_score)", "device_movement_index"),
     (r"(unit|einheit|uom)", "lab_unit"),
-    (r"(ref_low|reference_low|normal_low)", "lab_ref_low"),
-    (r"(ref_high|reference_high|normal_high)", "lab_ref_high"),
-    (r"(flag|abnormal)", "lab_flag"),
+    (r"(ref_low|reference_low|normal_low|_low$)", "lab_ref_low"),
+    (r"(ref_high|reference_high|normal_high|_high$)", "lab_ref_high"),
+    (r"(flag|abnormal|_flag$)", "lab_flag"),
     (r"(value|result|wert|ergebnis)\b", "lab_value"),
+    (r"(spec.?dt|specimen.?date|collection.?date|sample.?date|lab.?date)", "event_datetime"),
     (r"(epa|assessment|pflegediagnose)", "epa_score"),
 ]
 

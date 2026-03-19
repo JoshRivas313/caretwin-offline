@@ -1,4 +1,4 @@
-// View 5 — Unified Case / Patient View
+                                                               // View 5 — Unified Case / Patient View
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import { Loader2, RefreshCw, User, Beaker, Pill, ClipboardList, FileCode2, BrainCircuit, Activity, AlertCircle } from "lucide-react";
@@ -60,7 +60,7 @@ export default function CasesPage() {
   const handleSelect = async (c: CaseSummary) => {
     setSelected(c);
     setDetail(null);
-    const d = await getCase(c.case_id_normalized);
+    const d = await getCase(c.case_id);
     setDetail(d);
   };
 
@@ -73,8 +73,8 @@ export default function CasesPage() {
 
   const filtered = cases.filter(c =>
     search === "" ||
-    c.case_id_normalized.toLowerCase().includes(search.toLowerCase()) ||
-    c.patient_id_normalized?.toLowerCase().includes(search.toLowerCase())
+    c.case_id.toLowerCase().includes(search.toLowerCase()) ||
+    c.patient_id?.toLowerCase().includes(search.toLowerCase())
   );
 
   return (
@@ -91,11 +91,11 @@ export default function CasesPage() {
                   <p className="text-[10px]" style={{ color: "#8d90a0" }}>Cases</p>
                 </div>
                 <div className="rounded-lg p-2 text-center" style={{ background: "#171f33" }}>
-                  <p className="text-lg font-bold text-blue-400">{statsData.files_processed}</p>
+                  <p className="text-lg font-bold text-blue-400">{statsData.total_files}</p>
                   <p className="text-[10px]" style={{ color: "#8d90a0" }}>Sources</p>
                 </div>
                 <div className="rounded-lg p-2 text-center" style={{ background: "#171f33" }}>
-                  <p className="text-lg font-bold text-green-400">{statsData.mapping_confidence ?? 0}%</p>
+                  <p className="text-lg font-bold text-green-400">{statsData.avg_mapping_confidence ?? 0}%</p>
                   <p className="text-[10px]" style={{ color: "#8d90a0" }}>Confidence</p>
                 </div>
               </div>
@@ -121,14 +121,14 @@ export default function CasesPage() {
                 <p className="text-xs" style={{ color: "#8d90a0" }}>No cases found. Process files and rebuild cases.</p>
               </div>
             ) : filtered.map(c => (
-              <button key={c.case_id_normalized} onClick={() => handleSelect(c)}
+              <button key={c.case_id} onClick={() => handleSelect(c)}
                 className="w-full text-left rounded-lg p-3 transition-all"
                 style={{
-                  background: selected?.case_id_normalized === c.case_id_normalized ? "#2563eb20" : "#171f33",
-                  border: `1px solid ${selected?.case_id_normalized === c.case_id_normalized ? "#2563eb40" : "#22284a"}`,
+                  background: selected?.case_id === c.case_id ? "#2563eb20" : "#171f33",
+                  border: `1px solid ${selected?.case_id === c.case_id ? "#2563eb40" : "#22284a"}`,
                 }}>
                 <div className="flex justify-between items-center mb-1">
-                  <span className="text-xs font-bold text-white font-mono">{c.case_id_normalized}</span>
+                  <span className="text-xs font-bold text-white font-mono">{c.case_id}</span>
                   <span className="text-[10px] font-bold px-1.5 py-0.5 rounded"
                     style={{ color: TRUST_COLOR(c.trust_score), background: TRUST_COLOR(c.trust_score) + "20" }}>
                     {TRUST_LABEL(c.trust_score)}
@@ -136,10 +136,10 @@ export default function CasesPage() {
                 </div>
                 <div className="flex justify-between">
                   <span className="text-[10px]" style={{ color: "#8d90a0" }}>
-                    {c.patient_id_normalized ? `Patient: ${c.patient_id_normalized}` : "Unknown patient"}
+                    {c.patient_id ? `Patient: ${c.patient_id}` : "Unknown patient"}
                   </span>
-                  {(c.quality_issues_count ?? 0) > 0 && (
-                    <span className="text-[10px] text-red-400">{c.quality_issues_count} issues</span>
+                  {(c.quality_issues ?? 0) > 0 && (
+                    <span className="text-[10px] text-red-400">{c.quality_issues} issues</span>
                   )}
                 </div>
               </button>
@@ -165,15 +165,15 @@ export default function CasesPage() {
               <div className="rounded-xl p-6 flex justify-between items-start" style={{ background: "#171f33" }}>
                 <div>
                   <p className="text-xs uppercase tracking-wider mb-1" style={{ color: "#8d90a0" }}>Case ID</p>
-                  <h2 className="text-2xl font-bold font-mono text-white">{detail.case_id_normalized}</h2>
-                  {detail.patient_id_normalized && (
+                  <h2 className="text-2xl font-bold font-mono text-white">{detail.case_id}</h2>
+                  {detail.patient_id && (
                     <p className="text-sm mt-1" style={{ color: "#8d90a0" }}>
-                      Patient: <span className="font-mono text-blue-300">{detail.patient_id_normalized}</span>
+                      Patient: <span className="font-mono text-blue-300">{detail.patient_id}</span>
                     </p>
                   )}
-                  {detail.source_case_ids?.length > 1 && (
+                  {(detail.source_ids?.length ?? 0) > 1 && (
                     <p className="text-xs mt-1" style={{ color: "#8d90a0" }}>
-                      Merged from: {detail.source_case_ids.join(", ")}
+                      Merged from: {detail.source_ids!.join(", ")}
                     </p>
                   )}
                 </div>
@@ -189,12 +189,12 @@ export default function CasesPage() {
               </div>
 
               {/* Quality warning banner */}
-              {(detail.quality_issues_count ?? 0) > 0 && (
+              {(detail.quality_issues ?? 0) > 0 && (
                 <div className="rounded-xl p-4 flex items-center gap-3"
                   style={{ background: "#78350f20", border: "1px solid #78350f" }}>
                   <AlertCircle size={16} className="text-yellow-400 shrink-0" />
                   <p className="text-xs text-yellow-200">
-                    <strong>{detail.quality_issues_count} unresolved quality issue{detail.quality_issues_count > 1 ? "s" : ""}</strong>
+                    <strong>{detail.quality_issues} unresolved quality issue{detail.quality_issues > 1 ? "s" : ""}</strong>
                     {" — review the Quality tab and resolve issues to improve trust score."}
                   </p>
                 </div>
@@ -202,12 +202,12 @@ export default function CasesPage() {
 
               {/* Data sections */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <SummaryCard icon={<Beaker size={16} />} title="Laboratory Results" data={detail.labs_summary} />
-                <SummaryCard icon={<Pill size={16} />} title="Medication" data={detail.medication_summary} />
-                <SummaryCard icon={<ClipboardList size={16} />} title="Nursing Documentation" data={detail.nursing_summary} />
-                <SummaryCard icon={<FileCode2 size={16} />} title="ICD / OPS Codes" data={detail.icd_ops_summary} />
-                <SummaryCard icon={<BrainCircuit size={16} />} title="EPA (Geriatric Assessment)" data={detail.epa_summary} />
-                <SummaryCard icon={<Activity size={16} />} title="Device / Sensor Data" data={detail.device_summary} />
+                <SummaryCard icon={<Beaker size={16} />} title="Laboratory Results" data={detail.labs} />
+                <SummaryCard icon={<Pill size={16} />} title="Medication" data={detail.medications} />
+                <SummaryCard icon={<ClipboardList size={16} />} title="Nursing Documentation" data={detail.nursing_notes} />
+                <SummaryCard icon={<FileCode2 size={16} />} title="ICD / OPS Codes" data={detail.icd_ops} />
+                <SummaryCard icon={<BrainCircuit size={16} />} title="EPA (Geriatric Assessment)" data={detail.epa} />
+                <SummaryCard icon={<Activity size={16} />} title="Device / Sensor Data" data={detail.device} />
               </div>
             </div>
           )}

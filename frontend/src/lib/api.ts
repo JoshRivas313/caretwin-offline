@@ -173,4 +173,10 @@ export interface CaseSummary {
   trust_score: number;
   quality_issues: number;
   source_ids?: string[];
+  labs?: Record<string, unknown> | null;
+  medications?: Record<string, unknown> | null;
+  nursing_notes?: Record<string, unknown> | null;
+  icd_ops?: Record<string, unknown> | null;
+  epa?: Record<string, unknown> | null;
+  device?: Record<string, unknown> | null;
 }

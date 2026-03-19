@@ -111,7 +111,7 @@ def standardize_missing(df: pd.DataFrame) -> pd.DataFrame:
         if s in MISSING_VALUE_STRINGS:
             return np.nan
         return val
-    return df.applymap(_clean)
+    return df.map(_clean)
 
 
 # ─── Main ingestion function ──────────────────────────────────────────────────
