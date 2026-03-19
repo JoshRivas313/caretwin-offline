@@ -4,7 +4,7 @@ import pandas as pd
 from sqlalchemy.orm import Session
 
 from app.database import SourceFile, CanonicalCase, CanonicalPatient, MappingDecision
-
+from app.services.multilingual_nlp import multilingual_extract
 
 _CASE_NORM = re.compile(r"[^a-z0-9]", re.IGNORECASE)
 
@@ -77,25 +77,57 @@ def build_canonical_cases(db: Session) -> dict:
                     "patient_id_normalized": norm_patient,
                     "source_case_ids": set(),
                     "sources": [],
+                    "nursing_texts": []
                 }
             case_map[norm_case]["source_case_ids"].add(raw_case)
             case_map[norm_case]["sources"].append(sf.inferred_category)
+            
+            # Acumular textos de notas si es categoría enfermería
+            if sf.inferred_category == "nursing":
+                note_col = reverse.get("note_text")
+                if not note_col:
+                    for c in df.columns:
+                        if any(k in c.lower() for k in ["note", "text", "bericht", "pflege"]):
+                            note_col = c
+                            break
+                if note_col and note_col in row:
+                    text_val = str(row[note_col]).strip()
+                    if text_val and text_val.lower() not in {"nan", "none"}:
+                        case_map[norm_case]["nursing_texts"].append(text_val)
 
     # Upsert canonical cases
     created = 0
     updated = 0
     for norm_case, data in case_map.items():
+        # Procesar resúmenes multilingües de enfermería con Llama3
+        merged_nursing_summary = []
+        for text_idx, text_content in enumerate(data.get("nursing_texts", [])):
+            if text_idx > 2:  # Limitar para demo a los primeros 3
+                break
+            nlp_res = multilingual_extract(text_content)
+            merged_nursing_summary.append({
+                "original_text": text_content,
+                "detected_lang": nlp_res.get("detected_lang", "unknown"),
+                "symptoms": nlp_res.get("symptoms", []),
+                "med_terms_original": nlp_res.get("med_terms", []),
+                "mapped_en_schema": nlp_res.get("mapped_fields", []),
+                "fall_risk": nlp_res.get("fall_risk", False)
+            })
+
         existing = db.query(CanonicalCase).filter(
             CanonicalCase.case_id_normalized == norm_case
         ).first()
         if existing:
             existing.source_case_ids = list(data["source_case_ids"])
+            if merged_nursing_summary:
+                existing.nursing_summary = merged_nursing_summary
             updated += 1
         else:
             cc = CanonicalCase(
                 case_id_normalized=norm_case,
                 patient_id_normalized=data["patient_id_normalized"],
                 source_case_ids=list(data["source_case_ids"]),
+                nursing_summary=merged_nursing_summary if merged_nursing_summary else None
             )
             db.add(cc)
             created += 1

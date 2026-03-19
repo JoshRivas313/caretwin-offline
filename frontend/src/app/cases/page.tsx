@@ -40,6 +40,39 @@ function SummaryCard({ icon, title, data }: { icon: React.ReactNode; title: stri
   );
 }
 
+function NursingDocsCard({ data }: { data: any[] | null | undefined }) {
+  if (!data || !data.length) return <SummaryCard icon={<ClipboardList size={16} />} title="Nursing Documentation" data={null} />;
+  
+  return (
+    <div className="rounded-xl p-5 col-span-1 md:col-span-2" style={{ background: "#131b2e" }}>
+      <div className="flex items-center gap-2 mb-3">
+        <span className="text-cyan-400"><ClipboardList size={16} /></span>
+        <h4 className="text-sm font-bold text-white">Nursing Documentation (DACH NLP)</h4>
+      </div>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+        {data.map((note, idx) => (
+          <div key={idx} className="p-3 rounded-lg flex flex-col gap-2" style={{ background: "#1b2541" }}>
+            <div className="flex justify-between items-center">
+              <span className="text-xs font-bold text-cyan-300">
+                Lang: {note.detected_lang?.toUpperCase() || 'EN'}
+                {note.detected_lang === 'de' && ' 🇩🇪'}
+              </span>
+              {note.fall_risk && <span className="text-[10px] px-2 py-0.5 rounded bg-red-500/20 text-red-400 font-bold">Fall Risk Alert</span>}
+            </div>
+            {note.symptoms?.length > 0 && <p className="text-[11px] text-white"><span style={{color:"#8d90a0"}}>Symptoms:</span> {note.symptoms.join(", ")}</p>}
+            {note.mapped_en_schema?.length > 0 && (
+              <p className="text-[11px] text-green-300">
+                <span style={{color:"#8d90a0"}}>Mapped DB Fields:</span> {note.mapped_en_schema.join(", ")}
+              </p>
+            )}
+            <p className="text-[10px] italic mt-1 line-clamp-2" style={{color:"#8d90a0"}}>"{note.original_text}"</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function CasesPage() {
   const [cases, setCases] = useState<CaseSummary[]>([]);
   const [selected, setSelected] = useState<CaseSummary | null>(null);
@@ -204,7 +237,7 @@ export default function CasesPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <SummaryCard icon={<Beaker size={16} />} title="Laboratory Results" data={detail.labs} />
                 <SummaryCard icon={<Pill size={16} />} title="Medication" data={detail.medications} />
-                <SummaryCard icon={<ClipboardList size={16} />} title="Nursing Documentation" data={detail.nursing_notes} />
+                <NursingDocsCard data={detail.nursing_notes as unknown as any[]} />
                 <SummaryCard icon={<FileCode2 size={16} />} title="ICD / OPS Codes" data={detail.icd_ops} />
                 <SummaryCard icon={<BrainCircuit size={16} />} title="EPA (Geriatric Assessment)" data={detail.epa} />
                 <SummaryCard icon={<Activity size={16} />} title="Device / Sensor Data" data={detail.device} />
