@@ -185,5 +185,23 @@ class StagingAcData(Base):
     coCaseId = Column(BigInteger)
     coE0I001 = Column(SmallInteger)
     coE0I002 = Column(SmallInteger)
-    # The rest of the coE0I... columns would go here. We can add them later if needed.
     coCaseIdAlpha = Column(String(256))
+
+class StagingVitalsData(Base):
+    __tablename__ = "tbImportVitalsData"
+    coId = Column(BigInteger, primary_key=True, autoincrement=True)
+    coCaseId = Column(BigInteger)
+    coPatient_id = Column(String(256))
+    coVitalSignType = Column(String(256))
+    coVitalSignValue = Column(String(256))
+    coVitalSignUnit = Column(String(256))
+    coRecordedDatetime = Column(DateTime)
+
+class StagingStaffSchedulingData(Base):
+    __tablename__ = "tbImportStaffSchedulingData"
+    coId = Column(BigInteger, primary_key=True, autoincrement=True)
+    coStaff_id = Column(String(256))
+    coRole = Column(String(256))
+    coShiftStart = Column(DateTime)
+    coShiftEnd = Column(DateTime)
+    coAssignedWard = Column(String(256))

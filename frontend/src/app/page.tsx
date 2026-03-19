@@ -84,8 +84,8 @@ export default function OverviewPage() {
               className={`border-2 border-dashed rounded-xl p-10 flex flex-col items-center gap-3 cursor-pointer transition-all ${dragOver?"border-blue-400 bg-blue-500/10":"border-[#434655] hover:border-blue-500 hover:bg-[#131b2e]"}`}>
               {uploading?<Loader2 size={36} className="text-blue-400 animate-spin"/>:<Upload size={36} className="text-[#8d90a0]"/>}
               <p className="text-sm text-white font-medium">{uploading?"Uploading...":"Drag & drop files here"}</p>
-              <p className="text-xs" style={{color:"#8d90a0"}}>CSV, XLSX, TXT — multiple files supported</p>
-              <input ref={inputRef} type="file" multiple accept=".csv,.xlsx,.xls,.txt" className="hidden" onChange={e=>e.target.files&&handleFiles(e.target.files)}/>
+              <p className="text-xs" style={{color:"#8d90a0"}}>CSV, XLSX, TXT, PDF, DOCX — multiple files supported</p>
+              <input ref={inputRef} type="file" multiple accept=".csv,.xlsx,.xls,.txt,.pdf,.docx" className="hidden" onChange={e=>e.target.files&&handleFiles(e.target.files)}/>
             </div>
             <div className="space-y-2">
               {files.map(f=>(

@@ -17,7 +17,7 @@ router = APIRouter(prefix="/ingestion", tags=["ingestion"])
 @router.post("/upload", response_model=SourceFileOut)
 async def upload_file(file: UploadFile = File(...), db: Session = Depends(get_db)):
     ext = os.path.splitext(file.filename)[1].lower()
-    if ext not in (".csv", ".xlsx", ".xls", ".txt"):
+    if ext not in (".csv", ".xlsx", ".xls", ".txt", ".pdf", ".docx"):
         raise HTTPException(400, f"Unsupported file type: {ext}")
 
     unique_name = f"{uuid.uuid4().hex}{ext}"

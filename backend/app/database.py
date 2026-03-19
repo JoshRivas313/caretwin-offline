@@ -91,6 +91,8 @@ class CanonicalCase(Base):
     icd_ops_summary = Column(JSON)
     epa_summary = Column(JSON)
     device_summary = Column(JSON)
+    vitals_summary = Column(JSON)
+    staff_planning_summary = Column(JSON)
     trust_score = Column(Float, default=1.0)
     quality_issues_count = Column(Integer, default=0)
     created_at = Column(DateTime, default=datetime.utcnow)

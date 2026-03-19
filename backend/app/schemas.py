@@ -123,3 +123,5 @@ class CaseSummary(BaseModel):
     icd_ops: Optional[Any]
     epa: Optional[Any]
     device: Optional[Any]
+    vitals: Optional[Any] = None
+    staff_planning: Optional[Any] = None

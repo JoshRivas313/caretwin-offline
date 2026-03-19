@@ -147,6 +147,26 @@ def ingest_file(file_path: str, original_filename: str) -> dict:
             df = pd.read_excel(file_path, dtype=str, engine="openpyxl")
         except Exception:
             df = pd.read_excel(file_path, dtype=str)
+    
+    elif ext == ".pdf":
+        import PyPDF2
+        encoding = "utf-8"
+        delimiter = "n/a"
+        text = ""
+        with open(file_path, "rb") as pdf_file:
+            reader = PyPDF2.PdfReader(pdf_file)
+            for page in reader.pages:
+                text += page.extract_text() + "\n"
+        df = pd.DataFrame({"free_text": [text.strip()]})
+
+    elif ext == ".docx":
+        import docx
+        encoding = "utf-8"
+        delimiter = "n/a"
+        doc = docx.Document(file_path)
+        text = "\n".join([para.text for para in doc.paragraphs])
+        df = pd.DataFrame({"free_text": [text.strip()]})
+
     else:
         raise ValueError(f"Unsupported file type: {ext}")
 
