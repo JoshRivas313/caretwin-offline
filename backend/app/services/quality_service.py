@@ -68,7 +68,7 @@ def run_quality_checks(db: Session, file_id: int) -> list[dict]:
     date_cols = [c for c in df.columns
                  if any(k in c.lower() for k in ["date", "datum", "time", "timestamp"])]
     for col in date_cols:
-        valid_series = pd.to_datetime(df[col], errors="coerce", infer_datetime_format=True)
+        valid_series = pd.to_datetime(df[col], errors="coerce")
         bad = valid_series.isna().sum() - df[col].isna().sum()
         if bad > 0:
             issues.append(_add_issue(
@@ -81,8 +81,8 @@ def run_quality_checks(db: Session, file_id: int) -> list[dict]:
     num_cols = []
     for col in df.columns:
         try:
-            s = pd.to_numeric(df[col].dropna(), errors="raise")
-            if len(s) > 10:
+            s = pd.to_numeric(df[col].dropna(), errors="coerce").dropna()
+            if len(s) > 10 and s.std() > 0:
                 num_cols.append((col, s))
         except Exception:
             pass
@@ -90,13 +90,17 @@ def run_quality_checks(db: Session, file_id: int) -> list[dict]:
     for col, s in num_cols:
         q1, q3 = s.quantile(0.25), s.quantile(0.75)
         iqr = q3 - q1
+        if iqr == 0:
+            continue
         lower, upper = q1 - 3 * iqr, q3 + 3 * iqr
         outliers = ((s < lower) | (s > upper)).sum()
         if outliers > 0:
+            low_str = f"{lower:.2f}" if np.isfinite(lower) else "—"
+            up_str  = f"{upper:.2f}" if np.isfinite(upper) else "—"
             issues.append(_add_issue(
                 db, file_id, "outlier", "warning", col, int(outliers),
                 f"Column '{col}' has {outliers} statistical outliers (3×IQR rule). "
-                f"Range: [{lower:.2f}, {upper:.2f}].",
+                f"Range: [{low_str}, {up_str}].",
                 "Review outlier values; check unit conversions.",
             ))
 
