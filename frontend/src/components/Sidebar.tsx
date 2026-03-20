@@ -10,27 +10,29 @@ import {
   TrendingUp,
   Settings,
 } from "lucide-react";
-
-const nav = [
-  { href: "/", label: "Overview", icon: LayoutDashboard },
-  { href: "/sources", label: "Data Sources", icon: Database },
-  { href: "/mapping", label: "AI Mapping", icon: Cpu },
-  { href: "/quality", label: "Quality & Anomalies", icon: ShieldAlert },
-  { href: "/cases", label: "Unified Cases", icon: Users },
-  { href: "/roi", label: "Business Impact", icon: TrendingUp },
-  { href: "/settings", label: "Settings", icon: Settings },
-];
+import { useLang } from "@/components/LangContext";
 
 export default function Sidebar() {
   const path = usePathname();
+  const { t } = useLang();
+
+  const nav = [
+    { href: "/", label: t.nav_overview, icon: LayoutDashboard },
+    { href: "/sources", label: t.nav_sources, icon: Database },
+    { href: "/mapping", label: t.nav_mapping, icon: Cpu },
+    { href: "/quality", label: t.nav_quality, icon: ShieldAlert },
+    { href: "/cases", label: t.nav_cases, icon: Users },
+    { href: "/roi", label: t.nav_roi, icon: TrendingUp },
+    { href: "/settings", label: t.nav_settings, icon: Settings },
+  ];
 
   return (
     <aside className="h-screen w-64 fixed left-0 top-0 z-40 flex flex-col py-6 px-4 gap-1"
       style={{ background: "#131b2e" }}>
       <div className="mb-8 px-2">
-        <h1 className="text-white font-bold text-xl tracking-tight">CareTwin</h1>
+        <h1 className="text-white font-bold text-xl tracking-tight">{t.sidebar_brand}</h1>
         <p className="text-xs uppercase tracking-widest mt-1" style={{ color: "#8d90a0" }}>
-          Offline Intelligence
+          {t.sidebar_subtitle}
         </p>
       </div>
 

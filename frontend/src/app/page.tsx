@@ -7,6 +7,7 @@ import {
   FileText, Database, Cpu, ShieldAlert, Users, TrendingUp, RefreshCw,
 } from "lucide-react";
 import TopBar from "@/components/TopBar";
+import { useLang } from "@/components/LangContext";
 import {
   uploadFile, processFile, listFiles, deleteFile,
   dashboardStats, type SourceFile, type DashboardStats,
@@ -17,7 +18,7 @@ const CATEGORY_COLORS: Record<string, string> = {
   icd_ops: "#f59e0b", epa: "#ec4899", device: "#3b82f6",
   demographics: "#14b8a6", unknown: "#6b7280",
 };
-const LANG_FLAGS: Record<string, string> = {
+const FILE_LANG_FLAGS: Record<string, string> = {
   de: "🇩🇪", en: "🇬🇧", fr: "🇫🇷", it: "🇮🇹", es: "🇪🇸",
 };
 const SEVERITY_ICON: Record<string, React.ReactNode> = {
@@ -28,6 +29,7 @@ const SEVERITY_ICON: Record<string, React.ReactNode> = {
 
 export default function OverviewPage() {
   const router = useRouter();
+  const { t } = useLang();
   const dropRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const [files, setFiles] = useState<SourceFile[]>([]);
@@ -71,23 +73,23 @@ export default function OverviewPage() {
 
   return (
     <>
-      <TopBar title="Smart Health Data Mapping" />
+      <TopBar title={t.overview_title} />
       <main className="pt-16 p-8 space-y-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <MetricCard label="Global Data Quality" value={stats ? `${stats.quality_score}%` : "—"} icon={<CheckCircle size={20} className="text-green-400"/>} borderColor="border-green-500" sub={`${stats?.total_files ?? 0} files processed`}/>
-          <MetricCard label="Files Processed" value={stats?.total_files ?? "—"} icon={<Database size={20} className="text-blue-400"/>} borderColor="border-blue-500" sub={`${stats?.total_rows?.toLocaleString() ?? 0} total rows`}/>
-          <MetricCard label="Anomalies Detected" value={stats?.open_issues ?? "—"} icon={<AlertTriangle size={20} className="text-yellow-400"/>} borderColor="border-yellow-500" sub={`${stats?.critical_issues ?? 0} critical`}/>
-          <MetricCard label="AI Mapping Confidence" value={stats ? `${stats.avg_mapping_confidence}%` : "—"} icon={<Cpu size={20} className="text-purple-400"/>} borderColor="border-purple-500" sub="Semantic mapping engine"/>
+          <MetricCard label={t.metric_quality} value={stats ? `${stats.quality_score}%` : "—"} icon={<CheckCircle size={20} className="text-green-400"/>} borderColor="border-green-500" sub={`${stats?.total_files ?? 0} ${t.files_processed}`}/>
+          <MetricCard label={t.metric_files} value={stats?.total_files ?? "—"} icon={<Database size={20} className="text-blue-400"/>} borderColor="border-blue-500" sub={`${stats?.total_rows?.toLocaleString() ?? 0} ${t.total_rows}`}/>
+          <MetricCard label={t.metric_anomalies} value={stats?.open_issues ?? "—"} icon={<AlertTriangle size={20} className="text-yellow-400"/>} borderColor="border-yellow-500" sub={`${stats?.critical_issues ?? 0} ${t.critical}`}/>
+          <MetricCard label={t.metric_confidence} value={stats ? `${stats.avg_mapping_confidence}%` : "—"} icon={<Cpu size={20} className="text-purple-400"/>} borderColor="border-purple-500" sub={t.semantic_engine}/>
         </div>
 
         <div className="grid grid-cols-12 gap-6">
           <section className="col-span-12 lg:col-span-5 space-y-4">
-            <h2 className="text-lg font-bold text-white">Upload Data Files</h2>
+            <h2 className="text-lg font-bold text-white">{t.upload_title}</h2>
             <div ref={dropRef} onDragOver={e=>{e.preventDefault();setDragOver(true);}} onDragLeave={()=>setDragOver(false)} onDrop={onDrop} onClick={()=>inputRef.current?.click()}
               className={`border-2 border-dashed rounded-xl p-10 flex flex-col items-center gap-3 cursor-pointer transition-all ${dragOver?"border-blue-400 bg-blue-500/10":"border-[#434655] hover:border-blue-500 hover:bg-[#131b2e]"}`}>
               {uploading?<Loader2 size={36} className="text-blue-400 animate-spin"/>:<Upload size={36} className="text-[#8d90a0]"/>}
-              <p className="text-sm text-white font-medium">{uploading?"Uploading...":"Drag & drop files here"}</p>
-              <p className="text-xs" style={{color:"#8d90a0"}}>CSV, XLSX, TXT, PDF, DOCX — multiple files supported</p>
+              <p className="text-sm text-white font-medium">{uploading?t.uploading:t.upload_drag}</p>
+              <p className="text-xs" style={{color:"#8d90a0"}}>{t.upload_formats}</p>
               <input ref={inputRef} type="file" multiple accept=".csv,.xlsx,.xls,.txt,.pdf,.docx" className="hidden" onChange={e=>e.target.files&&handleFiles(e.target.files)}/>
             </div>
             <div className="space-y-2">
@@ -97,8 +99,8 @@ export default function OverviewPage() {
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-medium text-white truncate">{f.original_filename}</p>
                     <p className="text-[10px]" style={{color:"#8d90a0"}}>
-                      {f.row_count?.toLocaleString()} rows · {f.col_count} cols · {f.inferred_category}
-                      {f.detected_language && <span className="ml-1 font-bold">{LANG_FLAGS[f.detected_language] || f.detected_language.toUpperCase()} {f.detected_language.toUpperCase()}</span>}
+                      {f.row_count?.toLocaleString()} {t.rows} · {f.col_count} {t.cols} · {f.inferred_category}
+                      {f.detected_language && <span className="ml-1 font-bold">{FILE_LANG_FLAGS[f.detected_language] || f.detected_language.toUpperCase()} {f.detected_language.toUpperCase()}</span>}
                     </p>
                   </div>
                   {statusIcon(f)}
@@ -107,14 +109,14 @@ export default function OverviewPage() {
                   <button onClick={e=>{e.stopPropagation();deleteFile(f.id).then(refresh);}} className="text-[10px] px-1.5 py-1 rounded text-red-400 hover:bg-red-500/10">✕</button>
                 </div>
               ))}
-              {!files.length&&<p className="text-sm text-center py-4" style={{color:"#8d90a0"}}>No files uploaded yet</p>}
+              {!files.length&&<p className="text-sm text-center py-4" style={{color:"#8d90a0"}}>{t.no_files}</p>}
             </div>
           </section>
 
           <section className="col-span-12 lg:col-span-7 space-y-6">
             <div className="rounded-xl p-6" style={{background:"#171f33"}}>
               <div className="flex justify-between items-center mb-5">
-                <h3 className="font-bold text-white">Data Axes & Completeness</h3>
+                <h3 className="font-bold text-white">{t.data_axes}</h3>
                 <button onClick={refresh} className="p-1.5 rounded hover:bg-[#222a3d]"><RefreshCw size={14} className="text-[#8d90a0]"/></button>
               </div>
               <div className="space-y-3">
@@ -124,14 +126,14 @@ export default function OverviewPage() {
               </div>
             </div>
             <div className="rounded-xl p-6" style={{background:"#171f33"}}>
-              <h3 className="font-bold text-white mb-4">Recent Quality Issues</h3>
+              <h3 className="font-bold text-white mb-4">{t.recent_issues}</h3>
               {stats?.recent_issues?.length
                 ?<div className="space-y-2">{stats.recent_issues.map(i=>(
                   <div key={i.id} className="flex items-start gap-3 p-3 rounded-lg" style={{background:"#131b2e"}}>
                     {SEVERITY_ICON[i.severity]??SEVERITY_ICON.info}
                     <div className="flex-1 min-w-0"><p className="text-xs text-white truncate">{i.description}</p><p className="text-[10px]" style={{color:"#8d90a0"}}>{i.type} · {i.severity}</p></div>
                   </div>))}</div>
-                :<p className="text-sm" style={{color:"#8d90a0"}}>No issues detected yet.</p>}
+                :<p className="text-sm" style={{color:"#8d90a0"}}>{t.no_issues}</p>}
             </div>
             <div className="grid grid-cols-2 gap-4">
               <QuickAction icon={<Cpu size={18}/>} label="Review Mappings" href="/mapping" color="#8b5cf6"/>
