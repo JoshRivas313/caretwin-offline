@@ -1,175 +1,114 @@
-# CareTwin Offline — Smart Health Data Mapping
+# CareTwin Offline
 
-> **START Hack 2026 · epaCC Challenge**  
-> Offline AI-powered pipeline that ingests heterogeneous healthcare CSVs/XLSXs, semantically maps columns to canonical fields, detects quality anomalies, and unifies patient records — **no internet or external APIs required**.
+### ¿Y si cada clínica escribe tus datos de una forma distinta?
 
----
+![Python](https://img.shields.io/badge/Python-3.11%2B-blue) ![FastAPI](https://img.shields.io/badge/API-FastAPI-009688) ![Next.js](https://img.shields.io/badge/Web-Next.js-black) ![Sin internet](https://img.shields.io/badge/funciona-sin%20internet-success) ![START Hack 2026](https://img.shields.io/badge/START%20Hack-2026-orange)
 
-## Architecture
+CareTwin lee archivos médicos de distintas clínicas, entiende qué significa cada columna, avisa de los errores y reconoce cuándo dos registros son del mismo caso. Todo ocurre en tu equipo: los datos no salen a internet.
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│                      CareTwin Offline                        │
-├──────────────────────────┬──────────────────────────────────┤
-│    Frontend              │    Backend                        │
-│    Next.js 16 + React    │    FastAPI + SQLAlchemy           │
-│    TypeScript            │    SQLite (caretwin.db)           │
-│    Tailwind CSS          │    Python 3.11+                   │
-│    Recharts              │                                   │
-│    localhost:3000        │    localhost:8000                  │
-└──────────────────────────┴──────────────────────────────────┘
-              │                          │
-              └──────── REST API ─────────┘
-```
+Lo creamos en **36 horas** en **START Hack 2026**, en St. Gallen (Suiza), para el reto de **epaCC**.
 
-### Backend Services
+[Un ejemplo](#un-ejemplo) · [Pruébalo](#pruébalo) · [Equipo](#equipo) · [Para desarrolladores](#para-desarrolladores)
 
-| Service | Purpose |
+## Un ejemplo
+
+El mismo caso aparece en dos archivos, escrito de forma distinta:
+
+| Archivo | Cómo lo llama |
 |---|---|
-| `ingestion_service` | File parsing, encoding detection, header repair, column profiling |
-| `mapping_service` | Semantic column mapping via dictionary + regex + fuzzy (rapidfuzz) + value heuristics |
-| `quality_service` | 6 quality rule checks: missing IDs, duplicates, malformed dates, outliers, high nulls, inconsistent ID format |
-| `identity_service` | Canonical patient/case resolution by normalizing and merging IDs across sources |
+| Análisis de laboratorio | `CASE-19` |
+| Diagnósticos | `CASE-000019` |
+| **CareTwin** | **Caso 19**, con sus dos nombres originales |
 
-### Frontend Views
+Hace lo mismo con las columnas: `geschlecht`, `gender` y `sex` significan sexo.
 
-| View | Route | Description |
-|---|---|---|
-| Overview & Upload | `/` | Drag-and-drop upload, file list, metric cards |
-| Source Profiling | `/sources` | Column-level data profile with flags and sample values |
-| AI Mapping Review | `/mapping` | Accept/edit/reject column→canonical field decisions |
-| Quality & Anomalies | `/quality` | Severity-tagged issue list with one-click resolve |
-| Unified Cases | `/cases` | Patient case view aggregating all data sources |
-| Settings | `/settings` | Mapping thresholds, quality rule configuration |
+![Cada columna original, con su significado y la confianza](docs/capturas/columnas.png)
 
----
+**¿Y si se equivoca?** Cada propuesta muestra su nivel de confianza y el motivo. Una persona la acepta, la corrige o la rechaza.
 
-## Folder Structure
+![Pantalla de inicio, con los archivos y los avisos](docs/capturas/inicio.png)
 
-```
-START-HACK-LEAD/
-├── backend/
-│   ├── app/
-│   │   ├── api/routes/      # ingestion, mapping, quality, cases
-│   │   ├── services/        # ingestion, mapping, quality, identity
-│   │   ├── database.py      # SQLAlchemy models
-│   │   ├── schemas.py       # Pydantic schemas
-│   │   ├── config.py        # Constants, canonical fields, mapping dict
-│   │   └── main.py          # FastAPI app entry point
-│   ├── uploads/             # Uploaded source files (auto-created)
-│   ├── caretwin.db          # SQLite database (auto-created)
-│   └── requirements.txt
-├── frontend/
-│   └── src/
-│       ├── app/             # Next.js App Router pages
-│       ├── components/      # Sidebar, TopBar
-│       └── lib/api.ts       # Typed API client
-├── epaCC-START-Hack-2026/   # Challenge materials
-├── Mockups/                 # Original HTML mockups
-├── start.ps1                # Launch both services (PowerShell)
-├── start_backend.ps1
-├── start_frontend.ps1
-└── README.md
+## Pruébalo
+
+Necesitas [Python 3.11 o superior](https://www.python.org/downloads/) y [Node.js](https://nodejs.org/) 20 o superior.
+
+**1.** Descarga el proyecto:
+
+```bash
+git clone https://github.com/JoshRivas313/caretwin-offline.git
+cd caretwin-offline
 ```
 
----
-
-## Quick Start
-
-### Prerequisites
-- Python 3.11+
-- Node.js 18+
-
-### Option A — One command (PowerShell)
+**2.** Arráncalo desde PowerShell:
 
 ```powershell
 .\start.ps1
 ```
 
-### Option B — Manual
+**3.** Abre **http://localhost:3000**. La primera vez tarda unos minutos.
 
-**Backend:**
-```powershell
-cd backend
-python -m venv venv
-.\venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-uvicorn app.main:app --reload
-```
+**4.** Sube los archivos `clinic_1_labs.csv`, `clinic_4_labs.csv` y `clinic_4_icd_ops.csv` de la carpeta `uploads`, procésalos y pulsa **Rebuild Cases** en **Unified Cases**.
 
-**Frontend** (separate terminal):
-```powershell
-cd frontend
-npm install
-npm run dev
-```
+¿No usas Windows o algo falla? Mira la [instalación](docs/INSTALACION.md).
 
-Open **http://localhost:3000** in your browser.
-
----
-
-## Demo Flow
-
-1. **Upload** — Drop 1–6 CSV/XLSX files (labs, medication, nursing, ICD/OPS, EPA, device)
-2. **Process** — Click "Process" on each file to parse and profile columns
-3. **Map** — Navigate to AI Mapping; review AI suggestions, accept or override
-4. **Quality** — Review detected anomalies; resolve issues as needed
-5. **Cases** — Click "Rebuild Cases" to merge records into unified patient views
-
----
-
-## Supported Data Categories
-
-| Category | Auto-detected signals |
-|---|---|
-| Laboratory | lab_value, result_value, hemoglobin, creatinine, cholesterol |
-| Medication | medication, drug_name, dosage, ATC code |
-| Nursing | nursing_note, wound_care, pain_scale, mobility |
-| ICD/OPS | diagnosis_code, procedure_code, ICD patterns |
-| EPA (Geriatric) | barthel, mini_mental, geriatric, dementia |
-| Device / Sensor | heart_rate, blood_pressure, SpO2, temperature |
-| Demographics | birth_date, sex, gender, age |
-
----
-
-## API Reference
-
-Interactive docs at **http://localhost:8000/docs** when backend is running.
-
-Key endpoints:
-
-```
-POST   /ingestion/upload           Upload a file
-POST   /ingestion/{id}/process     Parse and profile a file
-GET    /mapping/{id}/decisions     Get AI mapping suggestions
-PATCH  /mapping/decisions/{id}     Accept / reject / edit a mapping
-GET    /quality/issues/all         Get all quality issues
-PATCH  /quality/issues/{id}/resolve Mark issue resolved
-POST   /cases/build                Rebuild unified case records
-GET    /cases/                     List all canonical cases
-GET    /cases/dashboard/stats      Dashboard metrics
-```
-
----
-
-## Privacy & Security
-
-- **Fully offline** — zero external network requests
-- All data stays on the local SQLite database
-- No telemetry, no analytics, no cloud storage
-
----
-
-*Built for START Hack 2026 | epaCC Challenge | CareTwin Team*
-
-## Uso
-
-<!-- Instrucciones de uso -->
+> **In English:** built in 36 hours at START Hack 2026 for the epaCC challenge. It ingests heterogeneous healthcare files, maps their columns to a common schema with explainable confidence scores, flags data quality issues and links records that belong to the same case. It runs fully offline.
 
 ## Equipo
 
-<!-- Nombres de los integrantes del equipo -->
+**Matthew Zegarra**, **Daniel Ibañez**, **Shay Guzmán** y **[José Hurtado](https://github.com/JoshRivas313)**, de LEAD UTP (Perú).
 
-## Licencia
+El repositorio original es [matthewzegarra/START-HACK-LEAD](https://github.com/matthewzegarra/START-HACK-LEAD). Esta copia conserva todos sus commits y añade esta documentación.
 
-MIT
+---
+
+# Para desarrolladores
+
+[Cómo funciona](#cómo-funciona) · [Tecnologías](#tecnologías) · [Decisiones](#decisiones) · [Documentación](#documentación) · [Límites](#límites)
+
+## Cómo funciona
+
+```mermaid
+flowchart LR
+    A[CSV, Excel, PDF o Word] --> B[Leer y detectar formato]
+    B --> C[Reconocer columnas]
+    C --> D[Buscar errores]
+    D --> E[Unir por caso]
+    C -->|revisión| P[Persona]
+    P --> C
+    E --> F[Pantalla y exportación]
+```
+
+## Tecnologías
+
+| Pieza | Tecnología | Para qué |
+|---|---|---|
+| API | Python, FastAPI | Procesar los archivos |
+| Datos | SQLite | Guardar todo en un archivo local |
+| Reconocer columnas | Diccionario, patrones y RapidFuzz | Relacionar nombres distintos |
+| Notas de enfermería | Ollama con Llama 3, opcional | Extraer síntomas y riesgo de caída |
+| Pantalla | Next.js, React, Tailwind | Revisar y corregir |
+
+## Decisiones
+
+- **Sin internet, porque son datos de salud.** La IA, si se usa, también corre en el equipo.
+- **Reglas que se pueden explicar.** Las columnas se reconocen con cuatro métodos sencillos, no con un modelo de IA. Cada propuesta dice cuál se usó.
+- **La persona decide.** Nada se da por definitivo sin poder corregirlo.
+- **SQLite.** No hay que instalar una base de datos en cada clínica.
+
+## Documentación
+
+| Si quieres saber… | Abre |
+|---|---|
+| Cómo instalarlo y resolver problemas | [Instalación](docs/INSTALACION.md) |
+| Cómo reconoce columnas, errores y casos | [Cómo funciona](docs/COMO_FUNCIONA.md) |
+| Qué recibe y devuelve cada dirección | [Modelado de la API](docs/MODELADO_API.md) |
+
+## Límites
+
+Es un prototipo de hackathon. **No lo uses con pacientes reales.**
+
+- Une los registros por su número de caso, pero todavía no junta sus análisis o medicación en la ficha.
+- Al comparar números quita prefijos y ceros: dos casos distintos podrían coincidir.
+- Las anomalías de `/api/anomalies` son ejemplos fijos.
+- Los ahorros de **Business Impact** son proyecciones con supuestos del reto, no resultados medidos.
+- No tiene usuarios ni contraseñas, ni pruebas automáticas.
